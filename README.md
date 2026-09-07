@@ -3,7 +3,7 @@
 A single-page portfolio for **Darshit N** — second-year B.Tech CSE student at NIAT × S-VYASA,
 building real-time systems, AI tooling, and developer experiences.
 
-Designed and engineered from scratch. No templates, no UI libraries — a custom design system,
+Designed and engineered from scratch. No portfolio templates or pre-built UI component libraries — a custom design system,
 hand-built SVG project diagrams, and a canvas "system topology" hero, all typed end to end.
 
 ## Tech stack
