@@ -7,11 +7,15 @@ import Reveal from "../components/Reveal";
 import ChessVisual from "../components/visuals/ChessVisual";
 import AssistantVisual from "../components/visuals/AssistantVisual";
 import RecoveryVisual from "../components/visuals/RecoveryVisual";
+import KestrelVisual from "../components/visuals/KestrelVisual";
+import ModakVisual from "../components/visuals/ModakVisual";
 
 const VISUALS: Record<Project["visual"], ComponentType> = {
   chess: ChessVisual,
   assistant: AssistantVisual,
   recovery: RecoveryVisual,
+  kestrel: KestrelVisual,
+  modak: ModakVisual,
 };
 
 /** Stagger-in for the build-log fields once a log opens. */
@@ -102,25 +106,49 @@ function TextColumn({ project, children }: { project: Project; children?: ReactN
 
       {children}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        className="-my-2 mt-6 inline-flex cursor-pointer items-center gap-2 py-2 font-mono text-xs uppercase tracking-[0.22em] text-iris-soft transition-colors duration-200 hover:text-chalk active:scale-[0.98]"
-      >
-        <m.span
-          aria-hidden="true"
-          key={open ? "open" : "closed"}
-          initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.25, ease: EASE }}
-          className="inline-block"
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-abyss/40 px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-iris-soft transition-all duration-200 hover:border-line-strong hover:text-chalk active:scale-[0.98]"
         >
-          [{open ? "−" : "+"}]
-        </m.span>
-        {open ? "close build log" : "open build log"}
-      </button>
+          <m.span
+            aria-hidden="true"
+            key={open ? "open" : "closed"}
+            initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="inline-block"
+          >
+            [{open ? "−" : "+"}]
+          </m.span>
+          {open ? "close build log" : "open build log"}
+        </button>
+
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1.5 rounded-full border border-magenta/40 bg-magenta/[0.08] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-magenta transition-all duration-200 hover:border-magenta hover:bg-magenta/20 active:scale-[0.98]"
+          >
+            Play live 🎮
+          </a>
+        )}
+
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-dim transition-all duration-200 hover:border-line-strong hover:text-chalk active:scale-[0.98]"
+          >
+            Source ↗
+          </a>
+        )}
+      </div>
 
       <AnimatePresence initial={false}>
         {open && (

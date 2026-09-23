@@ -20,77 +20,78 @@ export type Project = {
   how: string;
   challenge: string;
   stats: ProjectStat[];
-  visual: "chess" | "assistant" | "recovery";
+  visual: "chess" | "assistant" | "recovery" | "kestrel" | "modak";
   badge?: string;
   flagship?: boolean;
+  repoUrl?: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "lan-chess",
+    id: "kestrel-assistant",
     index: "P.01",
-    name: "LAN Chess",
+    name: "Kestrel Multi-Agent Assistant",
     tagline:
-      "Real-time multiplayer chess for local networks — server-authoritative gameplay, tournament clocks, and a full offline analysis suite.",
-    tags: ["Real-time", "Networking", "Game engineering"],
+      "A grounded multi-agent RAG research assistant for technical documentation — local semantic search, atomic claim verification, citations, and LangSmith tracing.",
+    tags: ["Multi-Agent RAG", "ChromaDB", "LLM Evaluation"],
     tech: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "Socket.IO",
-      "chess.js",
-      "Stockfish WASM",
+      "Python",
+      "ChromaDB",
+      "Gemini 3.8 Flash",
+      "LangSmith",
+      "Streamlit",
+      "Pytest",
+      "sentence-transformers",
     ],
     problem:
-      "Playing chess with a friend on the same Wi-Fi shouldn't require the internet — yet most tools fall apart the moment latency spikes, a laptop sleeps, or someone edits game state client-side.",
+      "Most RAG pipelines fail silently: vector search pulls outdated chunks, models hallucinate plausible citations, and multi-turn queries lose context. I needed a verified, observable assistant that strictly refuses unsupported claims.",
     built:
-      "A LAN chess platform where the server owns the truth: rooms joined by 4-character codes, Fischer-increment clocks, spectator mode, premoves, takebacks, draw offers and rematch flows — all built to survive disconnects.",
-    how: "A React 19 + TypeScript client talks to an Express / Socket.IO authority that validates every move through chess.js before broadcasting it. Game state rehydrates safely after a drop, and Stockfish WASM powers a fully offline analysis suite — move classification, accuracy analysis, opening-book detection and a 1,320-puzzle trainer.",
+      "A grounded 4-agent research pipeline (Planner, Retriever, Verifier, Synthesizer). The system queries a persistent Chroma vector store with BM25 keyword boosting and neighbor windowing, decomposes answers into atomic claims for validation, and produces cited markdown with strict four-tier evidence verification.",
+    how:
+      "The Planner decomposes user prompts and resolves pronouns. The Retriever pulls top-k chunks with adjacent ±1 neighbor context. The Verifier validates claims against evidence, detecting temporal and version conflicts. Synthesizer emits cited output or gracefully refuses with insufficient_evidence. All spans stream into LangSmith for real-time observability.",
     challenge:
-      "Making dishonest clients irrelevant. Every move, clock tick and draw offer is arbitrated server-side, so the UI is only ever a view — never the source of truth.",
+      "Eliminating hallucinated citations without sacrificing answer recall. Solved through hybrid vector + keyword ranking, neighbor window re-stitching, and an automated 15-question benchmark that measures factual faithfulness and token accounting across model fallbacks.",
     stats: [
-      { value: "94", label: "Vitest tests passing", countTo: 94 },
-      { value: "1,320", label: "offline training puzzles", countTo: 1320 },
-      { value: "19+6", label: "board & UI themes" },
-      { value: "4", label: "character join codes" },
+      { value: "81.1%", label: "retrieval recall@8 (LangSmith)", countTo: 81.1, decimals: 1, suffix: "%" },
+      { value: "80.8%", label: "measured answer faithfulness", countTo: 80.8, decimals: 1, suffix: "%" },
+      { value: "16/16", label: "pytest suite passing" },
+      { value: "4", label: "specialized collaborating agents" },
     ],
-    visual: "chess",
+    visual: "kestrel",
+    repoUrl: "https://github.com/darshitn/kestrel-multi-agent-research-assistant",
   },
   {
-    id: "ai-assistant",
+    id: "modak-mahal",
     index: "P.02",
-    name: "Personal AI Assistant",
+    name: "Modak Mahal: Festival Rush",
     tagline:
-      "A cross-platform desktop AI companion with hotkey summon, live system telemetry, voice control and a gesture-driven 3D interface.",
-    tags: ["Desktop app", "AI systems", "Human interface"],
+      "An overhead 2D festive restaurant-management game with complete economic loops, queue patience mechanics, and staff automation upgrades.",
+    tags: ["Game Engineering", "Simulation", "Interactive Systems"],
     tech: [
-      "Electron",
-      "React",
+      "Phaser 3",
+      "TypeScript",
       "Vite",
-      "Tailwind CSS",
-      "Python",
-      "FastAPI",
-      "Google Gemini API",
-      "Ollama",
-      "WebSockets",
-      "MediaPipe",
+      "Vitest",
+      "HTML5 Canvas",
+      "Web Audio",
     ],
     problem:
-      "AI assistants live in a browser tab — one more thing to context-switch into. I wanted one that lives on the desktop: summoned instantly, aware of my machine, and usable without touching the mouse.",
+      "Browser games often suffer from shallow mechanics or clunky mobile controls. I wanted to design a complete, playable 2D management simulation with authentic economic constraints, queueing physics, and dual touch/keyboard controls.",
     built:
-      "An Electron + React desktop app with a frameless glassmorphic interface: Ctrl+Space summon, tray and widget modes, and AI chat backed by Google Gemini — or a fully local Ollama model when I want everything on-device.",
-    how: "A Python FastAPI service streams live system telemetry and executes local system actions over WebSockets, while MediaPipe reads hand gestures from the webcam. Wake-word capture, web feeds and a productivity hub sit on top — wrapped in a 3D 'Neural Cosmos' interface.",
+      "A festive 2D business simulation game built for the Ganesh Chaturthi Game Design Contest. Players restock authentic ingredients, operate brass steamers, pack gift boxes, manage queueing devotee patience, and hire staff to complete the Grand Pandal 12-box contract before the 10-minute clock expires.",
+    how:
+      "Built in Phaser 3 with TypeScript. Kitchen stations run asynchronous state machines with sound and particle cues. Customer generation follows a rolling patience decay curve that governs tipping and five-star ratings. A strict working-capital reserve prevents economic soft-locking. Supported by virtual touch joysticks and responsive layout scaling.",
     challenge:
-      "Keeping a heavy desktop app feeling light: coordinating Electron, a Python service and cloud models in real time, with graceful fallbacks when a model or feed goes offline.",
+      "Balancing economic velocity: tuning cooking durations, customer patience decay, and upgrade costs so the player must balance staff automation against ingredient restocking without hitting dead-ends.",
     stats: [
-      { value: "2", label: "AI backends — Gemini cloud + local Ollama" },
-      { value: "3", label: "input modes — chat, voice, gesture" },
-      { value: "100%", label: "local mode — no cloud required", countTo: 100, suffix: "%" },
+      { value: "10 min", label: "festival campaign rush timer" },
+      { value: "4", label: "store automation upgrades" },
+      { value: "100%", label: "playable in browser & mobile", countTo: 100, suffix: "%" },
     ],
-    visual: "assistant",
+    visual: "modak",
+    repoUrl: "https://github.com/darshitn/modak-mahal-festival-rush",
+    liveUrl: "https://darshitn.github.io/modak-mahal-festival-rush/",
   },
   {
     id: "revenue-recovery",
@@ -111,7 +112,8 @@ export const projects: Project[] = [
       "Payment recovery usually means brute force: retry failed payments until something sticks. Every blind retry costs money and trains users to ignore messages. The Buildathon asked a sharper question — can an agent recover revenue without burning attempts?",
     built:
       "A Flask webhook receiver verifies every Razorpay event with HMAC-SHA256, deduplicates through SQLite idempotency, and feeds a cost-aware recovery engine with root-cause classification, cooldowns and explicit stopping rules. Recovery runs through Razorpay Payment Links, Gemini acts only as a non-authoritative explainer, and every decision lands in an immutable audit log with a Streamlit KPI dashboard on top.",
-    how: "Events flow webhook → signature verification → idempotent dedup → policy engine. The policy classifies root cause, weighs the cost of another attempt, then chooses: send a payment link, wait out a cooldown, or stop. The audit log makes every choice replayable.",
+    how:
+      "Events flow webhook → signature verification → idempotent dedup → policy engine. The policy classifies root cause, weighs the cost of another attempt, then chooses: send a payment link, wait out a cooldown, or stop. The audit log makes every choice replayable.",
     challenge:
       "Discipline, not intelligence. The agent's value came from knowing when NOT to act — the cooldown and stopping logic that cut wasted attempts with zero recovery loss, measured against a naive retry baseline.",
     stats: [
@@ -132,5 +134,41 @@ export const projects: Project[] = [
     visual: "recovery",
     badge: "Razorpay Buildathon",
     flagship: true,
+    repoUrl: "https://github.com/darshitn/recoverai-razorpay",
+  },
+  {
+    id: "lan-chess",
+    index: "P.04",
+    name: "LAN Chess",
+    tagline:
+      "Real-time multiplayer chess for local networks — server-authoritative gameplay, tournament clocks, and a full offline analysis suite.",
+    tags: ["Real-time", "Networking", "Game engineering"],
+    tech: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "chess.js",
+      "Stockfish WASM",
+    ],
+    problem:
+      "Playing chess with a friend on the same Wi-Fi shouldn't require the internet — yet most tools fall apart the moment latency spikes, a laptop sleeps, or someone edits game state client-side.",
+    built:
+      "A LAN chess platform where the server owns the truth: rooms joined by 4-character codes, Fischer-increment clocks, spectator mode, premoves, takebacks, draw offers and rematch flows — all built to survive disconnects.",
+    how:
+      "A React 19 + TypeScript client talks to an Express / Socket.IO authority that validates every move through chess.js before broadcasting it. Game state rehydrates safely after a drop, and Stockfish WASM powers a fully offline analysis suite — move classification, accuracy analysis, opening-book detection and a 1,320-puzzle trainer.",
+    challenge:
+      "Making dishonest clients irrelevant. Every move, clock tick and draw offer is arbitrated server-side, so the UI is only ever a view — never the source of truth.",
+    stats: [
+      { value: "94", label: "Vitest tests passing", countTo: 94 },
+      { value: "1,320", label: "offline training puzzles", countTo: 1320 },
+      { value: "19+6", label: "board & UI themes" },
+      { value: "4", label: "character join codes" },
+    ],
+    visual: "chess",
+    repoUrl: "https://github.com/darshitn/lan-chess",
   },
 ];

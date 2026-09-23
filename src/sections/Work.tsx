@@ -9,8 +9,8 @@ export default function Work() {
         <SectionHeading
           index="01"
           label="Selected work"
-          title={<>Three builds that taught me the most.</>}
-          intro="Each one started as a problem I actually had — and shipped as a system I'm still proud of. Open a build log for the full story."
+          title={<>Four builds that taught me the most.</>}
+          intro="Grounded multi-agent RAG, 2D simulation game loops, cost-aware payment recovery, and server-authoritative multiplayer chess. Open a build log or jump to the source code."
         />
         <div className="flex flex-col gap-24 md:gap-32">
           {projects.map((project, i) => (

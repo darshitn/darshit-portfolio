@@ -49,6 +49,12 @@ Requires Node 18+ (built and verified on Node 24).
 objects rendered by the sections. Nothing is invented: every metric shown on the site
 traces to a real, measured result.
 
+### Featured builds:
+- **P.01 Kestrel Multi-Agent Assistant**: Grounded 4-agent RAG research assistant (Python, ChromaDB, Gemini 3.8 Flash, LangSmith Tracing, Streamlit) with 81.1% retrieval recall, claim verification, and 16/16 pytest suite.
+- **P.02 Modak Mahal: Festival Rush**: 2D business management and simulation game (Phaser 3, TypeScript, Vite, Vitest) for Ganesh Chaturthi Game Design Contest with live playable demo and store automation loops.
+- **P.03 AI Revenue Recovery Agent**: Razorpay Buildathon flagship failed payment recovery system with 41.94% reduction in wasted retries and 100% recovery parity.
+- **P.04 LAN Chess**: Server-authoritative local network multiplayer chess with Stockfish WASM analysis and 94 Vitest tests passing.
+
 ## Design system
 
 Warm porcelain base (`--color-void`) with dark ink text, a restrained rust accent

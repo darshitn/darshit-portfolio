@@ -21,21 +21,22 @@ export const navLinks = [
 ] as const;
 
 export const tickerItems = [
+  "Multi-agent RAG",
   "Real-time systems",
-  "AI agents",
-  "Developer tools",
+  "Game simulation",
+  "LangSmith tracing",
+  "ChromaDB",
   "Web engineering",
-  "DSA",
   "Open source",
   "Local LLMs",
 ] as const;
 
 export const exploringTopics = [
-  { topic: "AI agents", note: "planning, tools, multi-step reasoning" },
+  { topic: "Multi-agent RAG", note: "planning, retrieval verification, empirical evals" },
+  { topic: "observability", note: "LangSmith tracing, token accounting, latency metrics" },
+  { topic: "game engineering", note: "simulation loops, state machines, Phaser 3" },
   { topic: "local LLMs", note: "Ollama — intelligence that runs on-device" },
   { topic: "developer tooling", note: "software that makes software better" },
-  { topic: "modern web engineering", note: "performance, architecture, DX" },
-  { topic: "system design", note: "thinking in trade-offs" },
-  { topic: "DSA", note: "patterns over problems" },
+  { topic: "system design", note: "thinking in trade-offs and failure modes" },
   { topic: "open source", note: "reading more code than I write — for now" },
 ] as const;
