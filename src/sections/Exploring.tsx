@@ -62,7 +62,7 @@ export default function Exploring() {
             ref={ref}
             className="node-corners rim overflow-hidden rounded-2xl border border-line bg-abyss/70"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-line bg-white/[0.02] px-5 py-3">
+            <div className="flex items-center justify-between gap-4 border-b border-line bg-chalk/[0.02] px-5 py-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2 w-2 rounded-full bg-dim/40" />
                 <span className="h-2 w-2 rounded-full bg-iris/70" />

@@ -51,10 +51,13 @@ traces to a real, measured result.
 
 ## Design system
 
-Deep indigo-black base (`--color-void`) with a single electric-violet accent
-(`--color-iris`) and one violet→pink gradient reserved for two moments (the hero's
-*"intelligence"* and the flagship project's metrics). One glass surface only (the floating
-nav). A recurring blueprint language throughout: mono index labels (`[01] — WORK`), corner
+Warm porcelain base (`--color-void`) with dark ink text, a restrained rust accent
+(`--color-iris`), and slate teal as a secondary note. The hero word and flagship
+metrics use a rust-to-teal gradient. The optional dark theme uses graphite,
+warm ivory, muted copper, and sea glass teal; its highlighted text is solid
+copper. Light is the default, and the navigation switch saves the visitor's
+choice locally. One glass surface only (the floating nav).
+A recurring blueprint language throughout: mono index labels (`[01] — WORK`), corner
 node-dots on panels, hairline borders, rim-lit edges, and fine film grain. Display type is
 Bricolage Grotesque with a single italic Instrument Serif accent word; metadata is IBM Plex
 Mono.

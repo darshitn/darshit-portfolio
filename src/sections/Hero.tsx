@@ -113,7 +113,7 @@ export default function Hero() {
           <Magnetic>
             <a
               href="#work"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-chalk px-7 py-4 font-mono text-xs uppercase tracking-[0.2em] text-void transition-all duration-200 hover:bg-white active:scale-[0.98]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-chalk px-7 py-4 font-mono text-xs uppercase tracking-[0.2em] text-void transition-all duration-200 hover:bg-[var(--color-button-hover)] active:scale-[0.98]"
             >
               View work
               <span

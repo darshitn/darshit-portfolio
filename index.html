@@ -8,7 +8,17 @@
       name="description"
       content="Second-year B.Tech CSE student building real-time systems, AI tools and developer experiences — server-authoritative LAN chess, a desktop AI companion, and an AI revenue-recovery agent."
     />
-    <meta name="theme-color" content="#05060d" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#14191b";
+        }
+      } catch {
+        // Use the light theme if storage is unavailable.
+      }
+    </script>
     <meta name="author" content="Darshit N" />
 
     <meta property="og:type" content="website" />

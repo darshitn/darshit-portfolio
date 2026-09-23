@@ -34,6 +34,13 @@ export default function NodeField({ className }: { className?: string }) {
     let inView = true;
     let canvasRect: DOMRect | null = null;
     let nodes: FieldNode[] = [];
+    let accentRgb = "166, 70, 48";
+    let secondaryRgb = "53, 109, 113";
+    const readPalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      accentRgb = styles.getPropertyValue("--diagram-accent-rgb").trim() || accentRgb;
+      secondaryRgb = styles.getPropertyValue("--diagram-alt-rgb").trim() || secondaryRgb;
+    };
     // Pointer tracked in client coords; converted with the cached rect (refreshed
     // on scroll/resize) — never inside the per-frame draw.
     const pointer = { x: 0, y: 0, active: false };
@@ -104,7 +111,7 @@ export default function NodeField({ className }: { className?: string }) {
           const dist = Math.hypot(dx, dy);
           if (dist < LINK_DIST) {
             const alpha = (1 - dist / LINK_DIST) * (0.14 + glow * 0.22);
-            ctx.strokeStyle = `rgba(124, 92, 255, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${secondaryRgb}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
@@ -114,8 +121,8 @@ export default function NodeField({ className }: { className?: string }) {
         }
 
         ctx.fillStyle = node.magenta
-          ? `rgba(255, 110, 199, ${(0.45 + glow * 0.55).toFixed(3)})`
-          : `rgba(179, 165, 255, ${(0.3 + glow * 0.7).toFixed(3)})`;
+          ? `rgba(${accentRgb}, ${(0.45 + glow * 0.55).toFixed(3)})`
+          : `rgba(${secondaryRgb}, ${(0.3 + glow * 0.7).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r + glow * 1.4, 0, Math.PI * 2);
         ctx.fill();
@@ -151,6 +158,10 @@ export default function NodeField({ className }: { className?: string }) {
       else start();
     };
     const onScroll = () => refreshRect();
+    const themeObserver = new MutationObserver(() => {
+      readPalette();
+      if (reduceMotion) draw();
+    });
 
     const io = new IntersectionObserver((entries) => {
       inView = entries.some((entry) => entry.isIntersecting);
@@ -167,9 +178,14 @@ export default function NodeField({ className }: { className?: string }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     io.observe(canvas);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     const ro = new ResizeObserver(applySize);
     ro.observe(canvas);
 
+    readPalette();
     applySize();
     if (reduceMotion) draw();
     else start();
@@ -177,6 +193,7 @@ export default function NodeField({ className }: { className?: string }) {
     return () => {
       stop();
       io.disconnect();
+      themeObserver.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerout", onPointerOut);

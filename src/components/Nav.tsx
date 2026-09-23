@@ -3,14 +3,54 @@ import { AnimatePresence, m } from "motion/react";
 import { EASE } from "../lib/motion";
 import { navLinks, site } from "../data/site";
 
+type Theme = "light" | "dark";
+
+function ThemeButton({ theme, onClick }: { theme: Theme; onClick: () => void }) {
+  const nextTheme = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Switch to ${nextTheme} theme`}
+      className="ml-1 cursor-pointer rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-fog transition-colors hover:border-line-strong hover:text-chalk"
+    >
+      {nextTheme}
+    </button>
+  );
+}
+
 /** Floating glass pill — the single glass surface on the site (only once scrolled past the hero canvas). */
 export default function Nav() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+  );
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      nextTheme === "dark" ? "#14191b" : "#f4f1ea",
+    );
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // Theme still works when storage is unavailable.
+    }
+  };
+
+  useEffect(() => {
+    if (theme === "dark") {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#14191b");
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -80,7 +120,7 @@ export default function Nav() {
         <nav
           aria-label="Primary"
           className={`flex items-center gap-1 rounded-full border py-2 pr-2 pl-4 transition-colors duration-500 ${
-            scrolled ? "glass shadow-[0_10px_44px_rgba(0,0,0,0.5)]" : "border-transparent"
+            scrolled ? "glass" : "border-transparent"
           }`}
         >
           <a href="#top" className="mr-2 flex items-center gap-2" aria-label="Darshit N — back to top">
@@ -96,8 +136,8 @@ export default function Nav() {
                   aria-current={active === link.href ? "true" : undefined}
                   className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 ${
                     active === link.href
-                      ? "bg-white/[0.07] text-chalk"
-                      : "text-dim hover:bg-white/[0.05] hover:text-chalk"
+                      ? "bg-chalk/[0.07] text-chalk"
+                      : "text-dim hover:bg-chalk/[0.05] hover:text-chalk"
                   }`}
                 >
                   {link.label}
@@ -115,6 +155,8 @@ export default function Nav() {
               sys.online
             </span>
           </span>
+
+          <ThemeButton theme={theme} onClick={toggleTheme} />
 
           <button
             type="button"
