@@ -1,6 +1,6 @@
 # Darshit N | Portfolio
 
-A React and TypeScript portfolio featuring LAN Chess, Agent Workbench and Foundry. Project descriptions and links live in `src/data/`. Screenshots, video and fonts live in `src/assets/`.
+A React and TypeScript portfolio featuring LAN Chess, RecoverAI and Agent Workbench. Project descriptions and links live in `src/data/`. Screenshots, video and fonts live in `src/assets/`.
 
 ## Development
 

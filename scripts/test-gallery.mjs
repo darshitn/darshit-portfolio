@@ -91,9 +91,21 @@ await sendSession('Page.navigate',{url:pathToFileURL(path.resolve('output/Darshi
 await wait(1450)
 await check('[document.title,innerWidth,document.body.scrollWidth,document.querySelector("h1")?.innerText,document.querySelector(".summary")?.innerText]')
 async function snap(name){const s=await sendSession('Page.captureScreenshot',{format:'jpeg',quality:86});fs.writeFileSync(outputDir+'/'+name+'.jpg',Buffer.from(s.result.data,'base64'))}
-const run=async expression=>{const r=await sendSession('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});console.log(r.result.exceptionDetails?.exception.description??r.result.result.value)}
-await snap("hero"+width);await run(`(async()=>{const imgs=[...document.querySelectorAll('.enlarge img')];await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}));return [[...document.querySelectorAll('.project-row')].map(r=>r.id),document.querySelectorAll('.shelf article').length, document.body.scrollWidth]})()`)
-for(const id of ['lan-chess','agent-workbench','foundry']){
+const run=async expression=>{
+  const r=await sendSession('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  const value=r.result.result.value;
+  if(r.result.exceptionDetails || /failed|overflow/.test(JSON.stringify(value)??"")){
+    process.exitCode=1;
+    console.error(r.result.exceptionDetails?.exception.description??value);
+  }
+  console.log(value);
+}
+await snap("hero"+width);
+await run(`document.querySelector(".retry").scrollIntoView({block:"center",behavior:"instant"})`);
+await wait(300);await snap("retry"+width);
+await run(`document.querySelector(".retry button").click()`);await wait(200);await snap("detail"+width);
+await run(`(async()=>{const imgs=[...document.querySelectorAll('.enlarge img')];await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}));return [[...document.querySelectorAll('.project-row')].map(r=>r.id),document.querySelectorAll('.shelf article').length, document.body.scrollWidth]})()`)
+for(const id of ['lan-chess','agent-workbench']){
 await run(`document.querySelector('#${id} .project-view').scrollIntoView({behavior:'instant',block:'center'});document.querySelector('#${id}').id`)
 await wait(240);await snap(id+width)
 await run(`(async()=>{const panel=document.querySelector('#${id}'),wait=ms=>new Promise(r=>setTimeout(r,ms));let log=[]
@@ -112,6 +124,30 @@ controls[controls.length-1].click()
 }}
 return log})()`)
 }
+await run(`(async()=>{
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const ids=[...document.querySelectorAll(".project-row")].map(row=>row.id);
+  if(ids.join()!=="lan-chess,recoverai,agent-workbench" || document.body.scrollWidth>innerWidth) throw Error("Homepage layout");
+  if(document.querySelectorAll(".retry .measure").length!==8) throw Error("Missing breakdown");
+  if(document.querySelectorAll(".resume-code a").length!==3) throw Error("Missing repository");
+  for(const id of ids){
+    document.querySelector("#"+id+" .links button").click();
+    await wait(500);
+    const dialog=document.querySelector("dialog[open]");
+    if(!dialog || dialog.scrollWidth>dialog.clientWidth+1 || location.hash!=="#"+id+"-case-study") throw Error("Case study "+id+" at "+innerWidth);
+    if(innerWidth<=768 && dialog.querySelector("aside").getBoundingClientRect().top<dialog.querySelector(".decision").getBoundingClientRect().bottom) throw Error("Unstacked layout "+id);
+    dialog.querySelector(".study-nav button").click();
+    await wait(500);
+    if(document.querySelector("dialog[open]")) throw Error("Dialog still open");
+  }
+  return "Case studies passed"
+})()`);
+await run(`document.querySelector(".theme").click()`);
+await wait(700);
+await run(`document.querySelector(".retry").scrollIntoView({block:"center",behavior:"instant"})`);
+await snap("theme"+width);
+await run(`document.querySelector(".theme").click()`);
+await wait(500);
 }
 ws.close();browserProc.kill()
 }
