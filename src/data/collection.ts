@@ -14,7 +14,7 @@ export const stories: Record<string, {
   chess: {
     category:"Multiplayer game",
     intro:"I built a local multiplayer chess game for laptops and phones on the same Wi-Fi.",
-    insight:"The host pauses both clocks during a disconnect so neither player loses time.",
+    insight:"The server pauses both clocks during a disconnect. Players can also train offline with 1,320 puzzles.",
     action:"Try a puzzle",
     pictures:[[match,"Match","The same match from both sides of the board.",guest],[puzzle,"Tactics","Offline tactics with a move history and difficulty rating."]]
   },

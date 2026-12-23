@@ -92,7 +92,7 @@ await wait(1450)
 await check('[document.title,innerWidth,document.body.scrollWidth,document.querySelector("h1")?.innerText,document.querySelector(".summary")?.innerText]')
 async function snap(name){const s=await sendSession('Page.captureScreenshot',{format:'jpeg',quality:86});fs.writeFileSync(outputDir+'/'+name+'.jpg',Buffer.from(s.result.data,'base64'))}
 const run=async expression=>{const r=await sendSession('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});console.log(r.result.exceptionDetails?.exception.description??r.result.result.value)}
-await run(`(async()=>{const imgs=[...document.querySelectorAll('.enlarge img')];await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}));return [[...document.querySelectorAll('.project-row')].map(r=>r.id),document.querySelectorAll('.shelf article').length, document.body.scrollWidth]})()`)
+await snap("hero"+width);await run(`(async()=>{const imgs=[...document.querySelectorAll('.enlarge img')];await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}));return [[...document.querySelectorAll('.project-row')].map(r=>r.id),document.querySelectorAll('.shelf article').length, document.body.scrollWidth]})()`)
 for(const id of ['lan-chess','agent-workbench','foundry']){
 await run(`document.querySelector('#${id} .project-view').scrollIntoView({behavior:'instant',block:'center'});document.querySelector('#${id}').id`)
 await wait(240);await snap(id+width)

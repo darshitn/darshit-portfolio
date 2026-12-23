@@ -14,7 +14,7 @@ import workbenchScreenshot from "./assets/workbench-1440.jpg";
 import compactWorkbench from "./assets/workbench-720.jpg";
 
 function ResumeLink(){
-  return <a className="line resume" download="Darshit-N-Resume.pdf" href="/Darshit-N-Resume.pdf" aria-label="Download résumé as PDF">Résumé<span aria-hidden="true"> <Mark name="down"/></span></a>;
+  return <a className="line resume" download="N_Darshit_Internship_Resume.pdf" href="/Darshit-N-Resume.pdf" aria-label="Download résumé as PDF">Résumé<span aria-hidden="true"> <Mark name="down"/></span></a>;
 }
 
 function WorkbenchPreview() {
@@ -218,6 +218,7 @@ export default function App(){
           <p className="status">{site.status}</p>
           <h1>Darshit N<span>.</span></h1>
           <p className="summary">B.Tech in Computer Science &amp; Engineering<br/>{site.institution} · Bengaluru · {site.graduation}</p>
+          <p className="honors">First-year CGPA 9.78/10 <span>·</span> 1st place, NIAT CODEVERSE</p>
           <div className="choices"><a className="action-solid" href="#work">View projects <Mark name="down"/></a><ResumeLink/></div>
         </div>
       </section>
