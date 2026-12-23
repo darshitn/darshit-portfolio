@@ -1,14 +1,12 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "./styles/global.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "./styles/demos.css";
+import "./styles/folio.css";
+import "./styles/details.css";
+import "./styles/collection.css";
+import "./styles/clock.css";
 import App from "./App";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+createRoot(document.getElementById("root")!).render(<App />);
+
+import "./styles/personal.css";

@@ -1,5 +1,4 @@
 export type ProjectStat = {
-  /** Final display value; `countTo` enables the count-up animation. */
   value: string;
   label: string;
   countTo?: number;
@@ -12,163 +11,99 @@ export type Project = {
   id: string;
   index: string;
   name: string;
+  shortName: string;
   tagline: string;
+  role: string;
   tags: string[];
   tech: string[];
   problem: string;
   built: string;
   how: string;
   challenge: string;
+  decision?: string;
   stats: ProjectStat[];
-  visual: "chess" | "assistant" | "recovery" | "kestrel" | "modak";
+  reference: { label: string; url: string };
+  visual: "chess" | "storage" | "workbench" | "recovery" | "kestrel" | "modak" | "foundry";
   badge?: string;
   flagship?: boolean;
   repoUrl?: string;
   liveUrl?: string;
+  langsmithUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "kestrel-assistant",
-    index: "P.01",
-    name: "Kestrel Multi-Agent Assistant",
-    tagline:
-      "A grounded multi-agent RAG research assistant for technical documentation — local semantic search, atomic claim verification, citations, and LangSmith tracing.",
-    tags: ["Multi-Agent RAG", "ChromaDB", "LLM Evaluation"],
-    tech: [
-      "Python",
-      "ChromaDB",
-      "Gemini 3.8 Flash",
-      "LangSmith",
-      "Streamlit",
-      "Pytest",
-      "sentence-transformers",
-    ],
-    problem:
-      "Most RAG pipelines fail silently: vector search pulls outdated chunks, models hallucinate plausible citations, and multi-turn queries lose context. I needed a verified, observable assistant that strictly refuses unsupported claims.",
-    built:
-      "A grounded 4-agent research pipeline (Planner, Retriever, Verifier, Synthesizer). The system queries a persistent Chroma vector store with BM25 keyword boosting and neighbor windowing, decomposes answers into atomic claims for validation, and produces cited markdown with strict four-tier evidence verification.",
-    how:
-      "The Planner decomposes user prompts and resolves pronouns. The Retriever pulls top-k chunks with adjacent ±1 neighbor context. The Verifier validates claims against evidence, detecting temporal and version conflicts. Synthesizer emits cited output or gracefully refuses with insufficient_evidence. All spans stream into LangSmith for real-time observability.",
-    challenge:
-      "Eliminating hallucinated citations without sacrificing answer recall. Solved through hybrid vector + keyword ranking, neighbor window re-stitching, and an automated 15-question benchmark that measures factual faithfulness and token accounting across model fallbacks.",
-    stats: [
-      { value: "81.1%", label: "retrieval recall@8 (LangSmith)", countTo: 81.1, decimals: 1, suffix: "%" },
-      { value: "80.8%", label: "measured answer faithfulness", countTo: 80.8, decimals: 1, suffix: "%" },
-      { value: "16/16", label: "pytest suite passing" },
-      { value: "4", label: "specialized collaborating agents" },
-    ],
-    visual: "kestrel",
-    repoUrl: "https://github.com/darshitn/kestrel-multi-agent-research-assistant",
-  },
-  {
-    id: "modak-mahal",
-    index: "P.02",
-    name: "Modak Mahal: Festival Rush",
-    tagline:
-      "An overhead 2D festive restaurant-management game with complete economic loops, queue patience mechanics, and staff automation upgrades.",
-    tags: ["Game Engineering", "Simulation", "Interactive Systems"],
-    tech: [
-      "Phaser 3",
-      "TypeScript",
-      "Vite",
-      "Vitest",
-      "HTML5 Canvas",
-      "Web Audio",
-    ],
-    problem:
-      "Browser games often suffer from shallow mechanics or clunky mobile controls. I wanted to design a complete, playable 2D management simulation with authentic economic constraints, queueing physics, and dual touch/keyboard controls.",
-    built:
-      "A festive 2D business simulation game built for the Ganesh Chaturthi Game Design Contest. Players restock authentic ingredients, operate brass steamers, pack gift boxes, manage queueing devotee patience, and hire staff to complete the Grand Pandal 12-box contract before the 10-minute clock expires.",
-    how:
-      "Built in Phaser 3 with TypeScript. Kitchen stations run asynchronous state machines with sound and particle cues. Customer generation follows a rolling patience decay curve that governs tipping and five-star ratings. A strict working-capital reserve prevents economic soft-locking. Supported by virtual touch joysticks and responsive layout scaling.",
-    challenge:
-      "Balancing economic velocity: tuning cooking durations, customer patience decay, and upgrade costs so the player must balance staff automation against ingredient restocking without hitting dead-ends.",
-    stats: [
-      { value: "10 min", label: "festival campaign rush timer" },
-      { value: "4", label: "store automation upgrades" },
-      { value: "100%", label: "playable in browser & mobile", countTo: 100, suffix: "%" },
-    ],
-    visual: "modak",
-    repoUrl: "https://github.com/darshitn/modak-mahal-festival-rush",
-    liveUrl: "https://darshitn.github.io/modak-mahal-festival-rush/",
-  },
-  {
-    id: "revenue-recovery",
-    index: "P.03",
-    name: "AI Revenue Recovery Agent",
-    tagline:
-      "An AI Revenue Recovery Agent for failed payments — built for the Razorpay Buildathon, tuned to stop wasting attempts instead of blindly retrying.",
-    tags: ["Backend", "AI decision system", "Fintech"],
-    tech: [
-      "Flask",
-      "SQLite",
-      "Razorpay Payment Links API",
-      "Google Gemini API",
-      "Streamlit",
-      "HMAC-SHA256",
-    ],
-    problem:
-      "Payment recovery usually means brute force: retry failed payments until something sticks. Every blind retry costs money and trains users to ignore messages. The Buildathon asked a sharper question — can an agent recover revenue without burning attempts?",
-    built:
-      "A Flask webhook receiver verifies every Razorpay event with HMAC-SHA256, deduplicates through SQLite idempotency, and feeds a cost-aware recovery engine with root-cause classification, cooldowns and explicit stopping rules. Recovery runs through Razorpay Payment Links, Gemini acts only as a non-authoritative explainer, and every decision lands in an immutable audit log with a Streamlit KPI dashboard on top.",
-    how:
-      "Events flow webhook → signature verification → idempotent dedup → policy engine. The policy classifies root cause, weighs the cost of another attempt, then chooses: send a payment link, wait out a cooldown, or stop. The audit log makes every choice replayable.",
-    challenge:
-      "Discipline, not intelligence. The agent's value came from knowing when NOT to act — the cooldown and stopping logic that cut wasted attempts with zero recovery loss, measured against a naive retry baseline.",
-    stats: [
-      {
-        value: "41.94%",
-        label: "reduction in wasted retry attempts",
-        countTo: 41.94,
-        decimals: 2,
-        suffix: "%",
-      },
-      {
-        value: "100%",
-        label: "recovery parity vs naive baseline",
-        countTo: 100,
-        suffix: "%",
-      },
-    ],
-    visual: "recovery",
-    badge: "Razorpay Buildathon",
-    flagship: true,
-    repoUrl: "https://github.com/darshitn/recoverai-razorpay",
-  },
-  {
     id: "lan-chess",
-    index: "P.04",
+    index: "01",
     name: "LAN Chess",
+    shortName: "LAN Chess",
     tagline:
-      "Real-time multiplayer chess for local networks — server-authoritative gameplay, tournament clocks, and a full offline analysis suite.",
+      "I can host a match on my laptop and a friend can join from a phone on the same Wi-Fi. If the phone disconnects, the host pauses both clocks.",
+    role: "Full-stack development & real-time networking",
     tags: ["Real-time", "Networking", "Game engineering"],
     tech: [
-      "React 19",
+      "React",
       "TypeScript",
-      "Vite",
-      "Tailwind CSS",
       "Node.js",
-      "Express",
       "Socket.IO",
+      "Express",
       "chess.js",
       "Stockfish WASM",
     ],
     problem:
-      "Playing chess with a friend on the same Wi-Fi shouldn't require the internet — yet most tools fall apart the moment latency spikes, a laptop sleeps, or someone edits game state client-side.",
+      "A laptop going to sleep mid-game can leave two players looking at different clocks.",
     built:
-      "A LAN chess platform where the server owns the truth: rooms joined by 4-character codes, Fischer-increment clocks, spectator mode, premoves, takebacks, draw offers and rematch flows — all built to survive disconnects.",
+      "I built local multiplayer rooms with spectators and premoves, plus offline play and analysis with Stockfish.",
     how:
-      "A React 19 + TypeScript client talks to an Express / Socket.IO authority that validates every move through chess.js before broadcasting it. Game state rehydrates safely after a drop, and Stockfish WASM powers a fully offline analysis suite — move classification, accuracy analysis, opening-book detection and a 1,320-puzzle trainer.",
+      "The host validates moves with chess.js and sends the board and clock state to both browsers over Socket.IO. Stockfish runs separately in a browser worker.",
     challenge:
-      "Making dishonest clients irrelevant. Every move, clock tick and draw offer is arbitrated server-side, so the UI is only ever a view — never the source of truth.",
+      "One clock test disconnects Black for ten seconds during Black’s turn. On reconnect, those ten seconds must not come off the clock. A separate test covers both players dropping out at different times.",
+    decision:
+      "The host keeps both clocks. When a player disconnects, it pauses the match so reconnecting costs neither player time.",
     stats: [
-      { value: "94", label: "Vitest tests passing", countTo: 94 },
-      { value: "1,320", label: "offline training puzzles", countTo: 1320 },
-      { value: "19+6", label: "board & UI themes" },
-      { value: "4", label: "character join codes" },
+      { value: "1,320", label: "offline tactics puzzles" },
+      { value: "5", label: "Stockfish difficulty levels" },
     ],
     visual: "chess",
+    reference: { label: "Read the reconnect and clock tests", url: "https://github.com/darshitn/lan-chess/blob/eb91690e372a98d7547ff0154c8677ff8fcb4fc6/server/room-manager.test.ts" },
     repoUrl: "https://github.com/darshitn/lan-chess",
+  },
+  {
+    id: "agent-workbench",
+    index: "02",
+    name: "Agent Workbench",
+    shortName: "Agent Workbench",
+    tagline: "I can switch repositories while a terminal keeps running, then reopen a saved Codex chat with the account that started it.",
+    role: "Desktop developer tools",
+    tags: ["Developer tools"],
+    tech: ["Electron", "Node.js", "node-pty", "xterm.js"],
+    problem: "A developer can have several repositories and accounts open at once. Resuming a chat under the wrong profile can separate it from its history.",
+    built: "The workspace groups running terminals by project and lets developers browse saved conversations across their Codex profiles.",
+    how: "A terminal process keeps running when the visible project changes. When a profile launches Codex, Workbench gives the child process its own storage paths and filters inherited credentials.",
+    challenge: "The isolation test supplies token variables from an old profile. It checks that the child receives the new profile’s storage paths and still has the executable search path it needs.",
+    decision: "Treat the repository and the signed-in account as part of a saved conversation’s context.",
+    stats: [{ value: "Windows", label: "x64 preview installer" }, { value: "macOS", label: "Intel and Apple silicon previews" }],
+    visual: "workbench",
+    repoUrl: "https://github.com/darshitn/agent-workbench",
+    reference: { label: "Read the profile isolation and history tests", url: "https://github.com/darshitn/agent-workbench/blob/b9a4bbcf3c2feb1cbf9d266cf236f978a25ef5e0/tests/workbench.test.cjs" },
+  },
+  {
+    id: "foundry",
+    index: "03",
+    name: "Foundry",
+    shortName: "Foundry",
+    tagline: "A campus lost-and-found desk for matching reports and verifying ownership before pickup.",
+    role: "Full-stack web development",
+    tags: ["Campus tools", "Matching", "Verification"],
+    tech: ["JavaScript", "Node.js", "PostgreSQL"],
+    problem: "Two black backpacks turn up in the library. Both fit the description, so a photo alone could send the wrong bag home.",
+    built: "Foundry lets the owner and finder file reports independently, compare likely matches and arrange a pickup. A practice mode lets visitors try both roles with fictional reports.",
+    how: "The finder records a private detail. If the owner’s answer fits exactly one match, Foundry reserves it and issues an eight-digit pickup code. If several fit, staff review them together.",
+    challenge: "The local test suite passed 71 checks. One checks that retrying a request creates no duplicate report. Another checks that a used pickup code cannot complete a second handoff.",
+    decision: "A photo suggests a match. A private clue determines whether the desk can release the item.",
+    stats: [],
+    visual: "foundry",
+    reference: {label:"Try the backpack case",url:"https://foundry-pearl-two.vercel.app/#lab/backpacks/challenge"},
+    repoUrl:"https://github.com/darshitn/Foundry",
   },
 ];

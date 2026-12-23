@@ -1,33 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-ground="sky" data-radius="soft" data-buttons="tonal" data-motion="live" data-motion-module="/assets/motion/motion.js">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Darshit N — CSE Student &amp; Builder of Real Systems</title>
+    <title>Darshit N — Software Engineering Student</title>
     <meta
       name="description"
-      content="Second-year B.Tech CSE student building real-time systems, AI tools and developer experiences — server-authoritative LAN chess, a desktop AI companion, and an AI revenue-recovery agent."
+      content="Darshit N, computer science student in Bengaluru seeking a software engineering internship. Selected projects include LAN Chess, Agent Workbench and Foundry."
     />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#fafbff" />
     <script>
-      try {
-        if (localStorage.getItem("portfolio-theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
-          document.querySelector('meta[name="theme-color"]').content = "#14191b";
-        }
-      } catch {
-        // Use the light theme if storage is unavailable.
-      }
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var theme = saved === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+          if (metaThemeColor) {
+            metaThemeColor.content = theme === "dark" ? "#101218" : "#fafbff";
+          }
+        } catch (e) {}
+      })();
     </script>
     <meta name="author" content="Darshit N" />
 
+    <meta property="og:image" content="/ripple-preview.jpg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Darshit N — CSE Student & Builder of Real Systems" />
+    <meta property="og:title" content="Darshit N — Software Engineering Student" />
     <meta
       property="og:description"
-      content="Real-time systems, AI tooling and interfaces built by hand — by a second-year CSE student who ships."
+      content="Darshit N, computer science student in Bengaluru seeking a software engineering internship. Selected projects include LAN Chess, Agent Workbench and Foundry."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -37,13 +47,13 @@
         "@type": "Person",
         "name": "Darshit N",
         "jobTitle": "Student Software Engineer",
-        "description": "Second-year B.Tech CSE student building real-time systems, AI tools and developer experiences.",
+        "description": "Computer science student building LAN Chess, Agent Workbench and Foundry.",
         "email": "mailto:darshitn06@gmail.com",
-        "alumniOf": [
+        "affiliation": [
           { "@type": "CollegeOrUniversity", "name": "NxtWave of Innovation in Advanced Technologies (NIAT)" },
           { "@type": "CollegeOrUniversity", "name": "S-VYASA Deemed to be University" }
         ],
-        "knowsAbout": ["Web Development", "AI/ML", "Data Structures & Algorithms", "Real-time Systems"],
+        "knowsAbout": ["Multi-Agent RAG", "Real-Time Systems", "Desktop Developer Tools", "File Integrity", "Full-Stack Web"],
         "sameAs": [
           "https://github.com/darshitn",
           "https://www.linkedin.com/in/n-darshit-63b6b7382"
@@ -52,7 +62,9 @@
     </script>
   </head>
   <body>
+    
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+
