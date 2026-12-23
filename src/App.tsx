@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import { projects, type Project } from "./data/projects";
 import { stories } from "./data/collection";
 import { site } from "./data/site";
+import RetryComparison from "./components/RetryComparison";
 import MatchClock from "./components/MatchClock";
 import { SessionDemo } from "./components/StudyLab";
 import KnightPuzzle from "./components/KnightPuzzle";
@@ -30,7 +31,7 @@ function WorkbenchPreview() {
 
 
 const demos:Record<string,ComponentType> = {
-  foundry: FoundryDemo, chess: KnightPuzzle, workbench: WorkbenchPreview
+  recovery: RetryComparison, foundry: FoundryDemo, chess: KnightPuzzle, workbench: WorkbenchPreview
 };
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -65,9 +66,9 @@ function Study({project, close}:{project:Project; close:()=>void}) {
         <button onClick={async()=>{try{await navigator.clipboard.writeText(shareURL);setCopied(true)}catch{window.prompt("Copy this link",shareURL)}}}>{copied?"Link copied":"Copy study link"}</button>
       </div>
       <h2 id="study-name">{project.name}</h2>
-      <div className="study-body">
+      <div className="study-body" data-study={project.visual}>
         <div><p className="decision">{project.decision}</p>
-          {[[ "The problem",project.problem ],["Implementation",project.built],["Design",project.how],["Testing",project.challenge]].map(([label,detail])=><section key={label}><h3>{label}</h3><p>{detail}</p></section>)}
+          {[[ "The problem",project.problem ],["Implementation",project.built],["Design",project.how],[project.visual==="recovery"?"Results and limits":"Testing",project.challenge]].map(([label,detail])=><section key={label}><h3>{label}</h3><p>{detail}</p></section>)}
           <a href={project.reference.url} className="line">{project.reference.label} <Mark name="out"/></a>
         </div>
         <aside>{project.visual==="chess" && <MatchClock/>}<div className="demo"><Demo/></div>
@@ -123,6 +124,7 @@ function Showcase({project}:{project:Project}){
   const [selected,select]=useState(0);
   const {pictures,action}=stories[project.visual];
   const Demo=demos[project.visual];
+  if(project.visual==="recovery") return <div className="showcase"><RetryComparison/></div>;
   const options=pictures.map(pic=>pic[1]);
   const labels=[...options,action];
   if(project.visual==="foundry")labels.push("Watch demo");
@@ -131,7 +133,7 @@ function Showcase({project}:{project:Project}){
     <div className="views" role="group" aria-label={project.name+" previews"}>
       {labels.map((label,i)=><button key={label} aria-pressed={selected===i} onClick={()=>select(i)}>{label}</button>)}
     </div>
-    <div key={selected} className="demo project-view">
+    <div key={selected} className="demo project-view" data-view={selected}>
       {selected<options.length ? <Screenshot src={pictures[selected][0]} caption={pictures[selected][2]} mobile={pictures[selected][3]}/> :
         selected>options.length ? (project.visual==="foundry" ? <FoundryFilm/> : <LanChessInteractive/>) : project.visual==="workbench" ? <SessionDemo/> : <Demo/>}
     </div>
@@ -139,7 +141,8 @@ function Showcase({project}:{project:Project}){
 }
 
 function Gallery({show}:{show:(project:Project)=>void}) {
-  return <>{projects.map(p=>{
+  // Keep the Foundry case study available through its existing permalink.
+  return <>{projects.filter(p=>p.id!=="foundry").map(p=>{
     const story=stories[p.visual];
     return <section className="wrap project-row" key={p.id} id={p.id} tabIndex={-1}>
       <div className="story">
@@ -217,7 +220,8 @@ export default function App(){
         <div className="identity">
           <p className="status">{site.status}</p>
           <h1>Darshit N<span>.</span></h1>
-          <p className="summary">B.Tech in Computer Science &amp; Engineering<br/>{site.institution} · Bengaluru · {site.graduation}</p>
+          <p className="focus">I build real-time apps and developer tools.</p>
+          <p className="summary">B.Tech CSE · {site.institution} · {site.graduation}</p>
           <p className="honors">First-year CGPA 9.78/10 <span>·</span> 1st place, NIAT CODEVERSE</p>
           <div className="choices"><a className="action-solid" href="#work">View projects <Mark name="down"/></a><ResumeLink/></div>
         </div>
@@ -227,6 +231,13 @@ export default function App(){
         <a className="line" href={site.github.url+"?tab=repositories"}>More on GitHub <Mark name="out"/></a>
       </div>
       <Gallery show={show}/>
+      <details className="wrap resume-code">
+        <summary>Source code for the projects on my résumé</summary>
+        <nav aria-label="Résumé project repositories">
+          {projects.filter(p=>p.id==="lan-chess" || p.id==="recoverai").map(p=><a key={p.id} href={p.repoUrl}>{p.name} <Mark name="out"/></a>)}
+          <a href="https://github.com/darshitn/VegaDesk">VEGA AgentOS <Mark name="out"/></a>
+        </nav>
+      </details>
     </main>
     <footer id="contact" className="contact-bar">
       <div className="wrap">

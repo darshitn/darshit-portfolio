@@ -13,10 +13,15 @@ export const stories: Record<string, {
 }> = {
   chess: {
     category:"Multiplayer game",
-    intro:"I built a local multiplayer chess game for laptops and phones on the same Wi-Fi.",
-    insight:"The server pauses both clocks during a disconnect. Players can also train offline with 1,320 puzzles.",
+    intro:"I built a chess game that lets a phone join a laptop over Wi-Fi.",
+    insight:"The server pauses both clocks on disconnect and restores the match on return. Offline training includes 1,320 puzzles.",
     action:"Try a puzzle",
     pictures:[[match,"Match","The same match from both sides of the board.",guest],[puzzle,"Tactics","Offline tactics with a move history and difficulty rating."]]
+  },
+  recovery: {
+    category:"Payments · Buildathon prototype",
+    intro:"I built a retry policy for failed payments. In a simulation of 50 failures, it cut wasted retries from 31 to 18 while recovering the same 18 payments.",
+    insight:"", action:"", pictures:[]
   },
   foundry: {
     category:"Campus lost and found",
@@ -27,9 +32,9 @@ export const stories: Record<string, {
   },
   workbench: {
     category:"Developer tools · Preview",
-    intro:"I built an Electron workspace that keeps terminals running as developers switch repositories.",
-    insight:"Each saved Codex conversation reopens with its original account.",
+    intro:"I built a desktop workspace that keeps terminals running across project switches and reopens Codex chats under the right account.",
+    insight:"I wrote tests for profile isolation and project history as part of a 14-test suite.",
     action:"Explore sessions",
-    pictures:[[profiles,"Dashboard","Account usage and active projects with sample data."],[workspace,"Terminal","Two coding profiles and a release check in the Atlas workspace."]]
+    pictures:[[profiles,"Dashboard","Profile usage with sample data. Open for the full dashboard."],[workspace,"Terminal","Two coding profiles and a release check in the Atlas workspace."]]
   },
 };

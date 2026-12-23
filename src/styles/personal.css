@@ -172,3 +172,68 @@ body:has(.lightbox[open]){overflow:hidden}
 .identity .honors{font:500 clamp(14px,1.08vw,17px)/1.5 var(--display);margin:14px auto 0;color:var(--ink)}
 .honors span{color:var(--accent);margin-inline:5px}
 @media(max-width:480px){.honors span{display:block;font-size:0}}
+
+.identity h1{font-size:min(11vw,16svh,176px);margin-block:16px}
+.identity .focus{font:510 clamp(22px,2.1vw,34px)/1.23 var(--display);letter-spacing:-.035em;text-wrap:balance;margin:0 auto 12px;animation-delay:.1s}
+.identity .summary{font-size:clamp(15px,1.25vw,20px)}
+.identity .honors{margin-top:6px}
+.resume-code{padding-block:24px;border-bottom:1px solid var(--rule);font:500 16px/1.5 var(--display)}
+.resume-code summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.resume-code summary::-webkit-details-marker{display:none}
+.resume-code summary:after{content:"+";font-size:25px;color:var(--accent)}
+.resume-code[open] summary:after{content:"−"}
+.resume-code nav{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px;color:var(--accent)}
+.resume-code a{display:flex;align-items:center;min-height:44px}
+.resume-code a:hover{text-decoration:underline}
+.retry{--base:#8390ab;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 8%,var(--bg)),var(--bg));color:var(--ink);padding:clamp(18px,2.6vw,48px);border:1px solid var(--rule);border-radius:16px;font:500 14px/1.4 var(--display);margin:0}
+.retry-heading,.retry-key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.retry-heading{justify-content:space-between;color:var(--muted)}
+.retry button{border:1px solid var(--rule);font:inherit;color:var(--ink);padding:0 14px;min-height:44px;border-radius:24px;background:var(--bg)}
+.retry button:hover{border-color:var(--accent)}
+.retry strong{display:block;font:590 clamp(24px,2.6vw,44px)/1.1 var(--display);letter-spacing:-.04em;margin:28px 0 16px}
+.retry-key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px;background:var(--base)}
+.retry-key span+span:before,.measure+.measure i{background:var(--accent)}
+.bars{display:grid;gap:18px;margin-block:26px;font-variant-numeric:tabular-nums}
+.measure{display:grid;grid-template-columns:1fr 2em;align-items:center;text-align:right;margin-top:5px}
+.measure i{display:block;border-radius:4px;height:20px;background:var(--base);transform-origin:left}
+.bars:has(>div+div) i{height:9px}
+.retry figcaption{border-top:1px solid var(--rule);padding-top:18px;font:450 16px/1.5 var(--display)}
+.sr-metric{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){.measure i{animation:fill-bar .35s ease-out}}
+@keyframes fill-bar{from{transform:scaleX(0)}}
+@media(max-width:650px){
+ .identity h1{font-size:16vw}
+ .identity .focus{width:87vw;font-size:clamp(21px,5.6vw,26px)}
+ .identity .summary{font-size:clamp(13px,3.65vw,16px)}
+ .identity .honors{font-size:13px;margin-top:10px}
+ .landing{height:max(650px,100svh);padding:30px 0 10svh}
+ .ripple{height:24%}
+ .retry-heading,.retry-key{font-size:13px;gap:8px}
+ .retry button{padding:0 10px}
+ .resume-code{font-size:15px}
+ .resume-code nav{flex-direction:column;gap:0}
+ .capture .zoomed img{width:max(300%,1280px)}
+ #agent-workbench .screens{aspect-ratio:1.14}
+ #agent-workbench .screens .enlarge{position:absolute;inset:0;height:100%}
+ #agent-workbench .enlarge img{height:100%;object-fit:cover;object-position:34% 30%;transform:scale(1.65);transform-origin:36% 30%}
+ #lan-chess .screens.paired .enlarge:first-child{width:100%}
+ #lan-chess .screens.paired{aspect-ratio:1.25}
+ #lan-chess .screens.paired .handset{width:29%}
+ .capture figcaption button{min-width:44px;min-height:44px}
+}
+
+.study-body[data-study="recovery"] aside{position:static}
+.study-body[data-study="recovery"] .demo{background:none;padding:0}
+.study-body .clock-controls .line{margin:0}
+@media(max-width:850px){
+ .study-body[data-study]{grid-template-columns:minmax(0,1fr);gap:36px}
+ .study-body[data-study] aside{position:static}
+ .study-body .decision{font-size:clamp(22px,5.5vw,32px)}
+}
+@media(max-width:650px){
+ #agent-workbench [data-view="1"] .enlarge img{transform-origin:45% 52%}
+ .retry:has(.bars>div+div) .bars{gap:10px;margin-block:16px}
+ .retry:has(.bars>div+div) .measure{margin-top:1px}
+ .retry figcaption{font-size:14px}
+ .capture .image-controls button{min-height:44px}
+}
