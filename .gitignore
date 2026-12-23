@@ -33,3 +33,15 @@ Desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Isolated hosting checkout
+/.deployment/
+
+# Local archives, exports and design tools
+/archive/
+/output/
+/.gemini/
+/.impeccable/
+/.taste-skill/
+/public/share.jpg
+/src/assets/clock-*.webp.json
