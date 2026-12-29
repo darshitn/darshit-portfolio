@@ -71,7 +71,7 @@ export const highlights = [
   { result: "9.78", unit: "/ 10", title: "First-year CGPA", detail: "Computer Science & Engineering at NIAT × S-VYASA." },
   {
     result: "1st", unit: "place", title: "NIAT CODEVERSE Coding Contest",
-    detail: "Individual contest with 5 problems in 90 minutes. I won a ₹15,000 Amazon Pay e-voucher.",
+    detail: "Individual contest with 5 problems in 90 minutes. I won a ₹15,000 prize.",
   },
   {
     result: "2nd", unit: "place", title: "Build to Ship Hackathon",
