@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile, site } from "../data/site";
-import type { SelectedProject } from "../data/projects";
+import { recoverPreview, type SelectedProject } from "../data/projects";
 import { Icon } from "./ProfileArt";
 import MatchClock from "./MatchClock";
 
@@ -75,7 +75,8 @@ export function Details({ overlay, dismiss }: { overlay: Overlay; dismiss: () =>
         <MatchClock />
       </> : <>
         {preview && <div className="preview-image">
-          <img key={preview.image} src={preview.image} alt={preview.alt} />
+          <img key={preview.image} src={preview.image} alt={preview.alt}
+            onError={event => recoverPreview(event.currentTarget, preview.image)} />
           <div className="preview-controls">
             {project?.phone && <div className="device-picker">
               <button aria-pressed={!mobile} onClick={() => setMobile(false)}><Icon name="desktop"/>{profile.desktop}</button>

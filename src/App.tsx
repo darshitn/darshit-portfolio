@@ -3,7 +3,7 @@ import portrait from "./assets/darshit.jpg";
 import githubMark from "./assets/tech/github.svg";
 import { highlights, profile, site } from "./data/site";
 import type { TechId } from "./data/stack";
-import { selectedWork, type SelectedProject } from "./data/projects";
+import { recoverPreview, selectedWork, type SelectedProject } from "./data/projects";
 import { Icon } from "./components/ProfileArt";
 import { Details, type Overlay } from "./components/Details";
 import { TechStack, TechMark } from "./components/TechStack";
@@ -142,12 +142,14 @@ function Project({ item, open, select }: {
         <img src={item.preview[0]} srcSet={item.preview[0] + " 640w, " + item.preview[1] + " 1152w"}
           sizes="(max-width: 736px) min(81vw, 515px), min(53vw, 590px)"
           alt={item.alt} width={item.dimensions[0]} height={item.dimensions[1]}
+          onError={event => recoverPreview(event.currentTarget, item.image)}
           loading="lazy" decoding="async" />
         <span className="expand"><Icon name="expand" /></span>
       </button>
       {item.phone && <button className="phone-shot" aria-haspopup="dialog"
         aria-label={[profile.expand, item.name, profile.mobile].join(" · ")} onClick={() => open({ project: item, mobile: true })}>
-        <img src={item.phone.image} alt={item.phone.alt} width={item.phone.width} height={item.phone.height} loading="lazy" decoding="async" />
+        <img src={item.phone.image} alt={item.phone.alt} width={item.phone.width} height={item.phone.height}
+          onError={event => recoverPreview(event.currentTarget, item.phone!.image)} loading="lazy" decoding="async" />
       </button>}
     </div>
     <div className="project-heading">

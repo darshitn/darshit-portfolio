@@ -9,6 +9,16 @@ import deskSmall from "../assets/desk-640.webp";
 import deskLarge from "../assets/desk-1152.webp";
 import chessPhone from "../assets/projects/sea-guest.jpg";
 import foundryPhone from "../assets/projects/desk-mobile.jpg";
+import deskBackup from "../assets/foundry-backup.webp?inline";
+import phoneBackup from "../assets/foundry-phone-backup.webp?inline";
+
+// Keep the current screenshots visible even if a cached page requests a retired asset.
+export function recoverPreview(image: HTMLImageElement, source: string) {
+  if (image.src.startsWith("data:")) return;
+  if (source !== foundry && source !== foundryPhone) return;
+  image.removeAttribute("srcset");
+  image.src = source === foundryPhone ? phoneBackup : deskBackup;
+}
 
 export const selectedWork = [
   {
@@ -48,9 +58,9 @@ export const selectedWork = [
     name: "Foundry",
     tools: ["javascript", "nodejs", "postgres"],
     image: foundry,
-    phone: { image: foundryPhone, width: 585, height: 1230, alt: "Foundry on mobile with two backpacks to compare and a list of practice cases." },
+    phone: { image: foundryPhone, width: 780, height: 1660, alt: "Foundry’s mobile recovery desk with a backpack challenge and guided demo." },
     preview: [deskSmall, deskLarge],
-    dimensions: [1440, 844],
+    dimensions: [1440, 900],
     alt: "Foundry’s campus recovery desk showing two similar backpacks and a set of practice cases.",
     summary: "Two black backpacks turn up at the campus lost and found. Both look like yours. How should the desk decide which one to return?",
     role: "A private clue must match just one bag before the desk issues a single-use pickup code.",
