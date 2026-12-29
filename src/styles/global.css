@@ -136,20 +136,6 @@ h3 { font-size: 1.22rem; letter-spacing: -.026em; font-weight: 650; }
 }
 .portrait-back { transform: rotateY(180deg); }
 .portrait img { display: block; width: 100%; height: 100%; border-radius: 6%; }
-.flip-hint {
-  position: absolute;
-  right: -3%;
-  bottom: -3%;
-  display: grid;
-  place-items: center;
-  width: clamp(30px, 15%, 44px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: #203fc4;
-  background: white;
-  box-shadow: 0 2px 8px #17191e30;
-}
-.flip-hint svg { width: 55%; }
 .portrait > svg { position: absolute; width: 20%; top: -13%; left: -12%; color: var(--accent); }
 h1 { font-size: clamp(3rem, 6.1vw, 4.625rem); letter-spacing: -.055em; font-weight: 720; line-height: 1.04; }
 h1 span { position: relative; white-space: nowrap; }

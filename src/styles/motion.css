@@ -1,3 +1,21 @@
+.portrait-turn[data-revealing="true"] {
+  animation: portrait-reveal 2s cubic-bezier(.65,0,.25,1);
+}
+@keyframes portrait-reveal {
+  0% { transform: rotateY(0deg); }
+  25%, 75% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-turn[data-revealing="true"] {
+    /* Keep only the static hold timer under the site-wide animation reset. */
+    animation: portrait-still 1.5s !important;
+  }
+  @keyframes portrait-still {
+    from, to { transform: rotateY(180deg); }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   body, .mobile-nav, .stack-intro, .tech-note {
     transition: background-color 180ms, color 180ms, border-color 180ms;
@@ -20,10 +38,6 @@
     animation: place-photo 500ms var(--ease-out);
     transition: transform 240ms var(--ease-out);
   }
-  .portrait-turn { transition: transform 560ms cubic-bezier(.65,0,.25,1); }
-  .flip-hint { transition: transform 220ms var(--ease-out); }
-  .portrait:is(:hover, :focus-visible) .flip-hint { transform: rotate(25deg); }
-  .portrait:active .flip-hint { transform: scale(.9); }
   .portrait > svg { transform-origin: right bottom; transition: transform 200ms var(--ease-out); }
   h1 svg { animation: pen 450ms 160ms var(--ease-out) backwards; }
 

@@ -177,9 +177,7 @@ function Project({ item, open, select }: {
 }
 
 export default function App() {
-  const [turns, setTurns] = useState(0);
-  const showPainting = turns % 2 === 1;
-  const flipLabel = showPainting ? "Flip back to the cat" : "Flip to see Darshit's illustrated portrait";
+  const [revealing, setRevealing] = useState(false);
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const [tech, setTech] = useState<TechId>("reading");
 
@@ -208,26 +206,22 @@ export default function App() {
     <MobileNavigation />
     <main>
       <section className="intro" aria-labelledby="hello">
-        <button type="button" className="portrait" aria-label={flipLabel} title={flipLabel}
-          onClick={() => setTurns(n => n + 1)} onPointerMove={event => {
+        <button type="button" className="portrait" aria-label="Briefly reveal Darshit's illustrated portrait"
+          onClick={() => setRevealing(true)} onPointerMove={event => {
           if (event.pointerType !== "mouse" || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
           const card = event.currentTarget;
           const bounds = card.getBoundingClientRect();
           card.style.setProperty("--tilt-x", (0.5 - (event.clientY - bounds.top) / bounds.height) * 8 + "deg");
           card.style.setProperty("--tilt-y", ((event.clientX - bounds.left) / bounds.width - 0.5) * 8 + "deg");
         }}>
-          <span className="portrait-turn" style={{ transform: "rotateY(" + turns * 180 + "deg)" }}>
-            <span className="portrait-face" aria-hidden={showPainting}>
+          <span className="portrait-turn" aria-hidden="true" data-revealing={revealing}
+            onAnimationEnd={() => setRevealing(false)}>
+            <span className="portrait-face">
               <img src={portrait} width="460" height="460" alt={profile.avatar} fetchPriority="high" />
             </span>
-            <span className="portrait-face portrait-back" aria-hidden={!showPainting}>
+            <span className="portrait-face portrait-back">
               <img src={painted} width="512" height="512" alt="Illustration of Darshit in glasses and a blue hoodie" />
             </span>
-          </span>
-          <span className="flip-hint" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 10a9 9 0 0 0-15-4L3 9m0-6v6h6M3 14a9 9 0 0 0 15 4l3-3m0 6v-6h-6" />
-            </svg>
           </span>
           <svg aria-hidden="true" viewBox="0 0 48 46" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
             <path d="M5 29q6 0 13 5M13 9q8 5 14 14M36 3l1 13"/>
