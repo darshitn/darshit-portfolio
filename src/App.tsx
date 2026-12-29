@@ -1,255 +1,255 @@
-import FoundryDemo, { FoundryFilm } from "./components/FoundryDemo";
-import Ripple from "./components/Ripple";
-import Mark from "./components/Mark";
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
-import { flushSync } from "react-dom";
-import { projects, type Project } from "./data/projects";
-import { stories } from "./data/collection";
-import { site } from "./data/site";
-import RetryComparison from "./components/RetryComparison";
-import MatchClock from "./components/MatchClock";
-import { SessionDemo } from "./components/StudyLab";
-import KnightPuzzle from "./components/KnightPuzzle";
-import LanChessInteractive from "./components/previews/LanChessInteractive";
-import workbenchScreenshot from "./assets/workbench-1440.jpg";
-import compactWorkbench from "./assets/workbench-720.jpg";
-
-function ResumeLink(){
-  return <a className="line resume" download="N_Darshit_Internship_Resume.pdf" href="/Darshit-N-Resume.pdf" aria-label="Download résumé as PDF">Résumé<span aria-hidden="true"> <Mark name="down"/></span></a>;
-}
-
-function WorkbenchPreview() {
-  const [area,setArea]=useState(0);
-  return <figure className="demo-workbench">
-    <div className="crop" data-area={area}>
-    <img src={workbenchScreenshot} srcSet={compactWorkbench + " 720w, " + workbenchScreenshot + " 1440w"}
-      sizes="(max-width: 900px) 90vw, (max-width: 1050px) and (orientation: portrait) 90vw, (max-width: 1050px) 45vw, 53vw" width="1440" height="962"
-      alt="Agent Workbench desktop preview showing projects, coding profiles and the terminal workspace" loading="lazy" /></div>
-    <div className="zoom" role="group" aria-label="Screenshot view">{["Full view","Projects","Terminal"].map((label,i)=><button key={label} aria-pressed={area===i} onClick={()=>setArea(i)}>{label}</button>)}</div>
-  </figure>;
-}
-
-
-const demos:Record<string,ComponentType> = {
-  recovery: RetryComparison, foundry: FoundryDemo, chess: KnightPuzzle, workbench: WorkbenchPreview
-};
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-
-const localTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+import { useEffect, useState } from "react";
+import portrait from "./assets/darshit.jpg";
+import { highlights, profile, site } from "./data/site";
+import type { TechId } from "./data/stack";
+import { selectedWork, type SelectedProject } from "./data/projects";
+import { Icon } from "./components/ProfileArt";
+import { Details, type Overlay } from "./components/Details";
+import { TechStack, TechMark } from "./components/TechStack";
+import Contact from "./components/Contact";
+const localTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: profile.zone, hour: "numeric", minute: "2-digit", hour12: true,
 });
 
-function BengaluruTime() {
-  const [time, setTime] = useState(() => localTime.format(new Date()));
+function Location() {
+  const [time, setTime] = useState(new Date());
   useEffect(() => {
-    const timer = window.setInterval(() => setTime(localTime.format(new Date())), 10000);
-    return () => window.clearInterval(timer);
+    const timer = setInterval(() => setTime(new Date()), 10000);
+    return () => clearInterval(timer);
   }, []);
-  return <span>IST <time dateTime={time}>{time}</time></span>;
-}
 
-function Study({project, close}:{project:Project; close:()=>void}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [copied,setCopied] = useState(false);
-  const shareURL=location.protocol==="file:"?location.href:new URL("/projects/"+project.id+"/",location.href).href;
-  const Demo = project.visual === "chess" ? LanChessInteractive : demos[project.visual];
-  useLayoutEffect(()=>{
-    const node = dialog.current!;
-    node.showModal();
-    const prior = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return ()=>{node.close(); document.body.style.overflow=prior};
-  },[]);
-  return <dialog ref={dialog} aria-labelledby="study-name" onCancel={event=>{event.preventDefault();close()}}>
-    <div className="wrap">
-      <div className="study-nav"><button onClick={close}><Mark name="back"/> Back to portfolio</button>
-        <button onClick={async()=>{try{await navigator.clipboard.writeText(shareURL);setCopied(true)}catch{window.prompt("Copy this link",shareURL)}}}>{copied?"Link copied":"Copy study link"}</button>
-      </div>
-      <h2 id="study-name">{project.name}</h2>
-      <div className="study-body" data-study={project.visual}>
-        <div><p className="decision">{project.decision}</p>
-          {[[ "The problem",project.problem ],["Implementation",project.built],["Design",project.how],[project.visual==="recovery"?"Results and limits":"Testing",project.challenge]].map(([label,detail])=><section key={label}><h3>{label}</h3><p>{detail}</p></section>)}
-          <a href={project.reference.url} className="line">{project.reference.label} <Mark name="out"/></a>
-        </div>
-        <aside>{project.visual==="chess" && <MatchClock/>}<div className="demo"><Demo/></div>
-          {project.visual==="workbench" && <SessionDemo/>}
-          <p className="tech">{project.tech.join(" · ")}</p>
-          {project.repoUrl && <a className="line" href={project.repoUrl}>Source code <Mark name="out"/></a>}
-        </aside>
-      </div>
-    </div>
-  </dialog>;
-}
-
-function ProjectLinks({project,show}:{project:Project;show:(p:Project)=>void}){
-  return <div className="links"><button className="action-solid" onClick={()=>show(project)}>Case study <span aria-hidden="true"><Mark name="out"/></span></button>
-    {project.repoUrl&&<a className="line" href={project.repoUrl} aria-label={project.name+" source code"}>Code <Mark name="out"/></a>}</div>;
-}
-
-function Screenshot({src,caption,mobile}:{src:string;caption:string;mobile?:string}) {
-  const modal = useRef<HTMLDialogElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
-  const [active,setActive]=useState(src);
-  const [zoom,setZoom]=useState(false);
-  function open(image:string){
-    setActive(image);
-    setZoom(false);
-    modal.current?.showModal();
-    viewport.current?.scrollTo(0,0);
-  }
-  return <figure className="capture">
-    <div className={mobile?"screens paired":"screens"}>
-      <button className="enlarge" aria-label={"Enlarge desktop screenshot. "+caption} onClick={()=>open(src)}>
-        <img loading="lazy" src={src} alt={caption}/>
-      </button>
-      {mobile && <button className="enlarge handset" aria-label={"Enlarge mobile screenshot. "+caption} onClick={()=>open(mobile)}>
-        <img loading="lazy" src={mobile} alt="Mobile view"/>
-      </button>}
-    </div>
-    <figcaption>{caption}<button onClick={()=>open(src)} aria-label="View full size"><Mark name="out"/></button></figcaption>
-    <dialog className="lightbox" ref={modal} aria-label={caption}>
-      <div className="image-controls">
-        {mobile && <button onClick={()=>open(active===src?mobile:src)}>{active===src?"Mobile":"Desktop"}</button>}
-        <button onClick={()=>{setZoom(!zoom);viewport.current?.scrollTo(0,0)}}>{zoom?"Fit screen":"Zoom in"}</button>
-        <button onClick={()=>modal.current?.close()}>Close ×</button>
-      </div>
-      <div ref={viewport} className={zoom?"image-body zoomed":"image-body"} onClick={e=>{if(e.target===viewport.current)modal.current?.close()}}>
-        <img src={active} alt={caption} loading="lazy"/>
-      </div>
-    </dialog>
-  </figure>
-}
-
-function Showcase({project}:{project:Project}){
-  const [selected,select]=useState(0);
-  const {pictures,action}=stories[project.visual];
-  const Demo=demos[project.visual];
-  if(project.visual==="recovery") return <div className="showcase"><RetryComparison/></div>;
-  const options=pictures.map(pic=>pic[1]);
-  const labels=[...options,action];
-  if(project.visual==="foundry")labels.push("Watch demo");
-  if(project.visual==="chess")labels.push("Disconnect test");
-  return <div className="showcase">
-    <div className="views" role="group" aria-label={project.name+" previews"}>
-      {labels.map((label,i)=><button key={label} aria-pressed={selected===i} onClick={()=>select(i)}>{label}</button>)}
-    </div>
-    <div key={selected} className="demo project-view" data-view={selected}>
-      {selected<options.length ? <Screenshot src={pictures[selected][0]} caption={pictures[selected][2]} mobile={pictures[selected][3]}/> :
-        selected>options.length ? (project.visual==="foundry" ? <FoundryFilm/> : <LanChessInteractive/>) : project.visual==="workbench" ? <SessionDemo/> : <Demo/>}
-    </div>
-  </div>
-}
-
-function Gallery({show}:{show:(project:Project)=>void}) {
-  // Keep the Foundry case study available through its existing permalink.
-  return <>{projects.filter(p=>p.id!=="foundry").map(p=>{
-    const story=stories[p.visual];
-    return <section className="wrap project-row" key={p.id} id={p.id} tabIndex={-1}>
-      <div className="story">
-        <small>{p.index} / {story.category}</small>
-        <h2>{p.name}</h2>
-        <p>{story.intro} {story.insight}</p>
-        <p className="tools">{p.tech.slice(0,4).join(" · ")}</p>
-        <ProjectLinks project={p} show={show}/>
-      </div>
-      <Showcase project={p}/>
-    </section>
-  })}</>;
-}
-
-export default function App(){
-  const [dark,setDark] = useState(document.documentElement.dataset.theme==="dark");
-  const [study,setStudy] = useState<Project>();
-  const trigger = useRef<HTMLElement|null>(null);
-  const from = useRef("");
-  function transition(next?:Project) {
-    if (!document.startViewTransition || reduced.matches) return setStudy(next);
-    const source = document.getElementById((next ?? study)!.id)?.querySelector<HTMLElement>(".demo");
-    if(source && next) source.style.viewTransitionName="project";
-    const change = document.startViewTransition(()=>{
-      flushSync(()=>setStudy(next));
-      if(source) source.style.viewTransitionName=next?"":"project";
-    });
-    change.finished.finally(()=>{if(source) source.style.viewTransitionName=""});
-  }
-  function show(p:Project){
-    trigger.current=document.activeElement as HTMLElement;
-    from.current=location.hash;
-    history.pushState(null,"","#"+p.id+"-case-study");
-    transition(p);
-  }
-  function close(){
-    history.replaceState(null,"",from.current||location.href.split("#")[0]);
-    transition();
-    requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));
-  }
-  useEffect(()=>{
-    document.documentElement.dataset.theme=dark?"dark":"light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#101218":"#fafbff");
-    try{localStorage.setItem("portfolio-theme",dark?"dark":"light")}catch{}
-  },[dark]);
-  useEffect(()=>{
-    const motion = document.documentElement.dataset.motionModule;
-    if(motion) void import(/* @vite-ignore */ motion).then(module=>module.init());
-    function route(){
-      const id=location.hash.slice(1);
-      setStudy(projects.find(p=>id===p.id+"-case-study"));
-    }
-    route();
-    window.addEventListener("hashchange",route);
-    return ()=>window.removeEventListener("hashchange",route);
-  },[]);
-  return <div id="top">
-    <a href="#main" className="skip">Skip to content</a>
-    <header className="mast">
-      <a className="monogram" aria-label="Darshit N, home" href="#top">DN<span>.</span></a>
-      <nav aria-label="Main"><a className="line" href="#work">Projects</a><a className="line" href={site.github.url}>GitHub</a><a className="line" href="#contact">Contact</a></nav>
-      <div className="locale"><BengaluruTime/>
-      <button className="theme" aria-label={dark?"Switch to light theme":"Switch to dark theme"} onClick={event=>{
-        if(reduced.matches || !document.startViewTransition) return setDark(!dark);
-        const box=event.currentTarget.getBoundingClientRect();
-        const root=document.documentElement;
-        root.style.setProperty("--origin",(box.left+box.width/2)+"px "+(box.top+box.height/2)+"px");
-        root.classList.add("switching");
-        document.startViewTransition(()=>flushSync(()=>setDark(!dark))).finished.finally(()=>root.classList.remove("switching"));
-      }}><span/></button></div>
-    </header>
-    <main id="main">
-      <section className="landing">
-        <Ripple dark={dark}/>
-        <div className="identity">
-          <p className="status">{site.status}</p>
-          <h1>Darshit N<span>.</span></h1>
-          <p className="focus">I build real-time apps and developer tools.</p>
-          <p className="summary">B.Tech CSE · {site.institution} · {site.graduation}</p>
-          <p className="honors">First-year CGPA 9.78/10 <span>·</span> 1st place, NIAT CODEVERSE</p>
-          <div className="choices"><a className="action-solid" href="#work">View projects <Mark name="down"/></a><ResumeLink/></div>
-        </div>
-      </section>
-      <div className="wrap work-heading" id="work">
-        <h2>Selected projects<span>.</span></h2>
-        <a className="line" href={site.github.url+"?tab=repositories"}>More on GitHub <Mark name="out"/></a>
-      </div>
-      <Gallery show={show}/>
-      <details className="wrap resume-code">
-        <summary>Source code for the projects on my résumé</summary>
-        <nav aria-label="Résumé project repositories">
-          {projects.filter(p=>p.id==="lan-chess" || p.id==="recoverai").map(p=><a key={p.id} href={p.repoUrl}>{p.name} <Mark name="out"/></a>)}
-          <a href="https://github.com/darshitn/VegaDesk">VEGA AgentOS <Mark name="out"/></a>
-        </nav>
-      </details>
-    </main>
-    <footer id="contact" className="contact-bar">
-      <div className="wrap">
-        <a href={"mailto:"+site.email}>{site.email} <Mark name="out"/></a>
-        <nav aria-label="Professional links">
-          <ResumeLink/>
-          <a href={site.linkedin.url}>LinkedIn <Mark name="out"/></a>
-          <a href="#top">Back to top <Mark name="up"/></a>
-        </nav>
-      </div>
-    </footer>
-    {study && <Study key={study.id} project={study} close={close}/>}
+  const parts = localTime.formatToParts(time);
+  const hours = Number(parts.find(part => part.type === "hour")?.value);
+  const minutes = Number(parts.find(part => part.type === "minute")?.value);
+  return <div className="location">
+    <svg width="17" height="17" viewBox="-10 -10 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+      <circle r="9" />
+      <path d="M0 0V-4" transform={"rotate(" + (hours * 30 + minutes / 2) + ")"}/>
+      <path d="M0 0V-6" transform={"rotate(" + minutes*6 + ")"}/>
+    </svg>
+    {profile.city}
+    <time dateTime={time.toISOString()}>{localTime.format(time)}</time>
   </div>;
 }
 
+function ThemeSwitch() {
+  const [theme, setTheme] = useState<"light" | "dark">(
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+  );
+  function toggle() {
+    const next = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.body).backgroundColor);
+    setTheme(next);
+    try { localStorage.setItem("portfolio-theme", next); } catch { /* Session only. */ }
+  }
+  return <button className="icon-button" onClick={toggle} aria-label={profile.theme[theme]} title={profile.theme[theme]}>
+    <Icon key={theme} name={theme === "light" ? "moon" : "sun"} />
+  </button>;
+}
+
+const sections = [
+  ["work", profile.projects],
+  ["campus", profile.campus],
+  ["stack", profile.stack],
+  ["contact", profile.contactShort],
+] as const;
+
+function MobileNavigation() {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const targets = sections.map(([id]) => document.getElementById(id)!);
+    const track = () => {
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = targets.filter(el => el.getBoundingClientRect().top <= window.innerHeight * .32).length - 1;
+      setActive(end ? "contact" : targets[index]?.id ?? "");
+    };
+    track();
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("resize", track);
+    return () => {
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("resize", track);
+    };
+  }, []);
+  return <nav className="mobile-nav" aria-label={profile.navigation}>
+    {sections.map(([id, name]) => <a key={id} href={"#" + id}
+      aria-current={active === id ? "location" : undefined}>{name}</a>)}
+  </nav>;
+}
+
+function Campus() {
+  return <section className="campus" id="campus" aria-labelledby="campus-title">
+    <h2 id="campus-title">{profile.highlights}</h2>
+    <ul>{highlights.map(item =>
+      <li key={item.icon}>
+        {"result" in item ? <div className="campus-result">{item.result} <span>{item.unit}</span></div>
+          : <span className={"badge " + item.icon}><Icon name={item.icon} /></span>}
+        <div>
+          <h3>{"url" in item ? <a href={item.url} target="_blank" rel="noopener">
+            {item.title}<Icon name="external" /></a> : item.title}</h3>
+          <p>{item.detail}</p>
+        </div>
+      </li>
+    )}</ul>
+  </section>;
+}
+
+function ProjectIndex() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const sections = selectedWork.map(({id}) => document.getElementById(id + "-case-study")!);
+    function update() {
+      const line = window.innerHeight * 0.35;
+      const index = sections.filter(section => section.getBoundingClientRect().top <= line).length;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setCurrent(atEnd ? sections.length - 1 : Math.max(0, index - 1));
+    }
+    update();
+    window.addEventListener("scroll", update, {passive: true});
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return <nav className="project-index" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">{profile.work}</h2>
+    <ol>
+      {selectedWork.map((item, i) => <li key={item.id}>
+        <a href={"#" + item.id + "-case-study"} aria-current={current === i ? "location" : undefined}>
+          <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          {item.name}
+          <Icon name="arrow" />
+        </a>
+      </li>)}
+    </ol>
+  </nav>;
+}
+
+function Project({ item, open, select }: {
+  item: SelectedProject;
+  open: (overlay: Overlay) => void;
+  select: (id: TechId) => void;
+}) {
+  return <article id={item.id + "-case-study"} tabIndex={-1} aria-labelledby={item.id}>
+    <button className={"shot " + item.id} aria-haspopup="dialog"
+      aria-label={profile.expand + " · " + item.name} onClick={() => open(item)}>
+      <img src={item.preview[0]} srcSet={item.preview[0] + " 640w, " + item.preview[1] + " 1152w"}
+        sizes="(max-width: 736px) min(81vw, 515px), min(53vw, 590px)"
+        alt={item.alt} width={item.dimensions[0]} height={item.dimensions[1]}
+        loading="lazy" decoding="async" />
+      <span className="expand"><Icon name="expand" /></span>
+    </button>
+    <div className="project-heading">
+      <h3 id={item.id}>{item.name}</h3>
+      <div className="project-tools">{item.tools.map(tool =>
+        <a key={tool} href="#stack" onClick={() => select(tool)}><TechMark id={tool} /></a>
+      )}</div>
+    </div>
+    <p>{item.summary}</p>
+    <dl className="project-notes">
+      <div><dt>{profile.role}</dt><dd>{item.role}</dd></div>
+      <div><dt>{profile.lesson}</dt><dd>{item.lesson}</dd></div>
+    </dl>
+    <div className="links">
+      {item.id === "lan-chess" && <button onClick={() => open("clock")} aria-haspopup="dialog">
+        {profile.tryClock}<Icon name="arrow" />
+      </button>}
+      <a href={item.repo} target="_blank" rel="noopener">{profile.code}<Icon name="external" /></a>
+      <a href={item.url} target="_blank" rel="noopener">{item.evidence}<Icon name="external" /></a>
+    </div>
+  </article>;
+}
+
+export default function App() {
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const [tech, setTech] = useState<TechId>("reading");
+
+  useEffect(() => {
+    // Preserve shared links from the original project pages on a cold load.
+    const target = document.getElementById(location.hash.slice(1));
+    if (location.hash === "#about") setOverlay("about");
+    else target?.scrollIntoView({behavior: "instant"});
+  }, []);
+
+  function close() {
+    setOverlay(null);
+    if (location.hash === "#about") history.replaceState(null, "", location.href.split("#")[0]);
+  }
+
+  return <div className="page" id="top">
+    <a className="skip-link" href="#work">{profile.skip}</a>
+    <header className="masthead">
+      <div className="identity"><img src="/favicon.svg" width="32" height="32" alt="" />{site.name}</div>
+      <Location />
+      <div className="actions">
+        {sections.map(([id,name]) => <a key={id} href={"#" + id}>{name}</a>)}
+        <ThemeSwitch />
+      </div>
+    </header>
+    <MobileNavigation />
+    <main>
+      <section className="intro" aria-labelledby="hello">
+        <div className="portrait" onPointerMove={event => {
+          if (event.pointerType !== "mouse" || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+          const card = event.currentTarget;
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty("--tilt-x", (0.5 - (event.clientY - bounds.top) / bounds.height) * 8 + "deg");
+          card.style.setProperty("--tilt-y", ((event.clientX - bounds.left) / bounds.width - 0.5) * 8 + "deg");
+        }}>
+          <img src={portrait} width="460" height="460" alt={profile.avatar} fetchPriority="high" />
+          <svg aria-hidden="true" viewBox="0 0 48 46" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+            <path d="M5 29q6 0 13 5M13 9q8 5 14 14M36 3l1 13"/>
+          </svg>
+        </div>
+        <div className="bio">
+          <div className="greeting">
+            <h1 id="hello">{profile.greeting} <span>{profile.firstName}
+              <svg aria-hidden="true" viewBox="0 0 240 16" fill="currentColor">
+                <path d="M3 12Q103-4 218 5Q235 6 237 10Q234 12 220 10Q135 4 12 16Q-3 17 3 12"/>
+              </svg>
+            </span></h1>
+          </div>
+          <p className="student">{profile.student}</p>
+          <p>{profile.introduction}</p>
+          <div className="links">
+            <button onClick={() => setOverlay("about")} aria-haspopup="dialog">{profile.more}<Icon name="arrow" /></button>
+            <a href="/Darshit-N-Resume.pdf" target="_blank" rel="noopener">{profile.viewResume}<Icon name="external" /></a>
+          </div>
+          <div className="socials">
+            <a href={site.github.url} target="_blank" rel="noopener"><TechMark id="github" /></a>
+            <a href={site.linkedin.url} target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5c0-2.7-3-2.6-3 0v5h-3V9.5h3v1.3c1.6-2.6 6-2.2 6 2.5Z"/></svg>{site.linkedin.label}</a>
+            <a href="#contact"><Icon name="mail" />{profile.emailLink}</a>
+          </div>
+        </div>
+        <a className="explore-work" href="#work"><Icon name="arrow" />{profile.exploreWork}</a>
+      </section>
+      <div className="overview" id="work" tabIndex={-1}>
+        <div className="sidebar">
+          <ProjectIndex />
+          <section className="study">
+            <h2>{profile.learningTitle}</h2>
+            <p>{profile.learning}</p>
+            <h3>{profile.education}</h3>
+            <p>{site.institution}<br />{profile.degree}<br />{site.graduation}</p>
+          </section>
+        </div>
+        <section className="gallery" aria-labelledby="projects-heading">
+          {selectedWork.map(item => <Project item={item} open={setOverlay} select={setTech} key={item.id} />)}
+        </section>
+      </div>
+      <Campus />
+      <TechStack selected={tech} select={setTech} />
+      <Contact />
+    </main>
+    <footer>
+      <div className="identity"><img src="/favicon.svg" width="28" height="28" alt="" />{site.name}</div>
+      <a href={site.github.url} target="_blank" rel="noopener">{site.github.label}<Icon name="external"/></a>
+      <a href="#top">{profile.top}<Icon name="arrow" /></a>
+    </footer>
+    {overlay && <Details overlay={overlay} dismiss={close} />}
+  </div>;
+}

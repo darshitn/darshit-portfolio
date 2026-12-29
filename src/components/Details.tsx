@@ -1,0 +1,80 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { profile, site } from "../data/site";
+import type { SelectedProject } from "../data/projects";
+import { Icon } from "./ProfileArt";
+import MatchClock from "./MatchClock";
+import { gmailCompose } from "../lib/email";
+
+export function ContactLinks() {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    if (status !== profile.copied) return;
+    const timer = setTimeout(() => setStatus(""), 2500);
+    return () => clearTimeout(timer);
+  }, [status]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setStatus(profile.copied);
+    } catch {
+      setStatus(profile.manualCopy);
+    }
+  }
+  return <div className="contact">
+    <div className="email">
+      <a href={gmailCompose()} target="_blank" rel="noopener noreferrer" title={profile.gmailLink}><Icon name="mail" />{site.email}</a>
+      <button className="icon-button" onClick={copy} title={profile.copy} aria-label={profile.copy}>
+        <Icon name={status === profile.copied ? "check" : "copy"} />
+      </button>
+    </div>
+    <a href={site.linkedin.url} target="_blank" rel="noopener">{site.linkedin.label}<Icon name="external" /></a>
+    <p className="feedback" role="status">{status}</p>
+  </div>;
+}
+
+export type Overlay = SelectedProject | "about" | "clock";
+
+export function Details({ overlay, dismiss }: { overlay: Overlay; dismiss: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  async function close(detail: number) {
+    const dialog = ref.current!;
+    if (!detail || !dialog.getAnimations) return dismiss();
+    if (dialog.hasAttribute("data-closing")) return;
+    dialog.setAttribute("data-closing", "");
+    // Wait only for the panel itself. Clock and child animations may keep running.
+    await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
+    if (dialog.open) dismiss();
+  }
+  useLayoutEffect(() => {
+    const dialog = ref.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
+  const title = overlay === "about" ? profile.about : overlay === "clock" ? profile.experiment : overlay.name;
+  return <dialog ref={ref} aria-labelledby="detail-title" className={typeof overlay === "object" ? "lightbox" : ""}
+    onCancel={event => { event.preventDefault(); dismiss(); }}
+    onClick={event => { if (event.target === event.currentTarget) void close(event.detail); }}>
+    <section>
+      <header>
+        <h2 id="detail-title">{title}</h2>
+        {overlay === "about" && <svg className="about-stroke" aria-hidden="true" viewBox="0 0 96 12" fill="none">
+          <path d="M2 9Q44 -1 94 6" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        </svg>}
+        <button className="icon-button" aria-label={profile.close} onClick={event => void close(event.detail)}><Icon name="close" /></button>
+      </header>
+      {overlay === "about" ? <>
+        {profile.story.map(text => <p key={text}>{text}</p>)}
+        <h3>{profile.approach}</h3>
+        <p>{profile.assistance}</p>
+        <ContactLinks />
+      </> : overlay === "clock" ? <>
+        <p>{profile.clockHint}</p>
+        <MatchClock />
+      </> : <>
+        <img src={overlay.image} alt={overlay.alt} />
+        <a href={overlay.image} target="_blank" rel="noopener">{profile.full}<Icon name="external" /></a>
+      </>}
+    </section>
+  </dialog>;
+}
