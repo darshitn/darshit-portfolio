@@ -70,6 +70,7 @@ export const profile = {
 export const highlights = [
   { icon: "trophy", result: "1st", unit: "place", title: "NIAT CODEVERSE", detail: "Coding contest at S-VYASA." },
   { icon: "book", result: "9.78", unit: "/ 10", title: "First-year CGPA", detail: "Computer Science & Engineering." },
+  { icon: "trophy", title: "Build to Ship Hackathon", detail: "TriForge, our team of three, won 2nd place and ₹10,000." },
   { icon: "code", title: "Razorpay Buildathon", detail: "A prototype comparing retry rules across 50 simulated payment failures.", url: "https://github.com/darshitn/recoverai-razorpay" },
 ] as const;
 

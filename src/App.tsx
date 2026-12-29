@@ -83,7 +83,7 @@ function Campus() {
   return <section className="campus" id="campus" aria-labelledby="campus-title">
     <h2 id="campus-title">{profile.highlights}</h2>
     <ul>{highlights.map(item =>
-      <li key={item.icon}>
+      <li key={item.title} className={"result" in item ? undefined : "campus-event"}>
         {"result" in item ? <div className="campus-result">{item.result} <span>{item.unit}</span></div>
           : <span className={"badge " + item.icon}><Icon name={item.icon} /></span>}
         <div>
