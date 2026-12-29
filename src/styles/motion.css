@@ -20,7 +20,11 @@
     animation: place-photo 500ms var(--ease-out);
     transition: transform 240ms var(--ease-out);
   }
-  .portrait svg { transform-origin: right bottom; transition: transform 200ms var(--ease-out); }
+  .portrait-turn { transition: transform 560ms cubic-bezier(.65,0,.25,1); }
+  .flip-hint { transition: transform 220ms var(--ease-out); }
+  .portrait:is(:hover, :focus-visible) .flip-hint { transform: rotate(25deg); }
+  .portrait:active .flip-hint { transform: scale(.9); }
+  .portrait > svg { transform-origin: right bottom; transition: transform 200ms var(--ease-out); }
   h1 svg { animation: pen 450ms 160ms var(--ease-out) backwards; }
 
   .tech-keys button:active { transform: translateY(2px) scale(.97); }
@@ -63,7 +67,7 @@
   .actions a:hover::after { transform: scaleX(1); }
   .socials :is(svg,img) { transition: translate 160ms var(--ease-out); }
   .socials a:hover :is(svg,img) { translate: 0 -2px; }
-  .portrait:hover svg { transform: translate(-2px,-4px) rotate(-6deg); }
+  .portrait:hover > svg { transform: translate(-2px,-4px) rotate(-6deg); }
   .campus a:hover { color: var(--accent); }
   .tech-keys button:hover { transform: translateY(-2px); border-color: var(--accent); }
   .tech-keys button:hover .mark { transform: translateY(-2px) rotate(-5deg) scale(1.08); }
