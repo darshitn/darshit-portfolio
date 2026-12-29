@@ -120,52 +120,10 @@
 .tech-keys .mark, .tech-keys svg { width: 1.55rem; height: 1.55rem; transition: transform 200ms var(--ease-out); }
 .tech-keys :is(.mark-sqlite,.mark-flask) { width: 1.95rem; height: 1.95rem; }
 /* Contact */
-.reach { grid-template-columns: 36% minmax(0,1fr); gap: 9%; }
+.reach { grid-template-columns: 28% 1fr; align-items: center; }
 .reach h2 { font-size: clamp(2.6rem, 5.1cqw, 3.4rem); letter-spacing: -.055em; }
-.reach-intro > p { margin: 1rem 0; font-size: 1.08rem; }
-.reach .contact { display: block; }
-.reach .contact > a { width: fit-content; }
-.reach .contact .email { width: fit-content; }
-.composer {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 1.25rem 1rem;
-}
-.field { display: grid; grid-template-columns: 1fr auto; gap: .45rem; align-content: start; }
-.field label { font-size: .94rem; font-weight: 600; }
-.field small { color: var(--muted); font-variant-numeric: tabular-nums; }
-.field input, .field textarea {
-  grid-column: 1/-1;
-  width: 100%;
-  min-width: 0;
-  padding: .75rem .85rem;
-  background: var(--key);
-  border: 1px solid var(--border);
-  color: var(--ink);
-  border-radius: .65rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  transition: border-color 150ms;
-}
-.field textarea { resize: vertical; min-height: 8.5rem; }
-.field textarea::placeholder { color: var(--muted); }
-.field :is(input,textarea):focus { border-color: var(--accent); outline: 3px solid var(--selected); outline-offset: 1px; }
-.field [aria-invalid=true] { border-color: var(--danger); }
-.trap { display: none; }
-.field-note, .field p, .composer > p, .dispatch { grid-column: 1/-1; }
-.dispatch { display: flex; gap: .4rem 1.1rem; align-items: center; flex-wrap: wrap; }
-.dispatch > * { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .95rem; color: var(--accent); font-weight: 600; }
-.dispatch .send {
-  background: var(--accent);
-  color: var(--paper);
-  gap: .8rem;
-  border-radius: .7rem;
-  padding: .8rem 1.3rem;
-  transition: transform 150ms var(--ease-out);
-}
-.send:disabled { cursor: progress; }
-.composer > p { font-size: .875rem; margin-top: -.6rem; min-height: 1.65em; }
-.composer .error { color: var(--danger); font-size: .875rem; }
+.reach-intro > p { margin: .8rem 0; max-width: 32rem; font-size: 1.08rem; }
+.reach .contact { column-gap: 1.5rem; }
 .post { position: relative; width: 14rem; max-width: 100%; height: 7rem; margin-bottom: 1.4rem; }
 .post::before, .envelope, .envelope::before, .envelope::after {
   position: absolute;
@@ -243,7 +201,7 @@
     transition: opacity 150ms, transform 180ms var(--ease-out);
   }
   .mobile-nav [aria-current]::after { transform: none; opacity: 1; }
-  .overview, .campus, .stack-panel, .reach, .gallery article[id], main :is(button, a, input, textarea) { scroll-margin-top: max(54px,3.2rem); }
+  .overview, .campus, .stack-panel, .reach, .gallery article[id], main :is(button, a) { scroll-margin-top: max(54px,3.2rem); }
   .stack-panel, .campus, .reach { display: block; padding-block: 2rem; }
   .campus h2 { margin-bottom: 1.5rem; }
   .campus li { gap: .85rem; }
@@ -269,7 +227,6 @@
   .page .actions a { font-size: .88rem; }
 }
 @container (width < 24rem) {
-  .composer { grid-template-columns: 1fr; }
   .page .actions a[href="#contact"] { display: none; }
   .page .bio .links { column-gap: .85rem; font-size: .94rem; }
   .page footer .identity { width: 100%; }

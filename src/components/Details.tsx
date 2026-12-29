@@ -3,7 +3,6 @@ import { profile, site } from "../data/site";
 import type { SelectedProject } from "../data/projects";
 import { Icon } from "./ProfileArt";
 import MatchClock from "./MatchClock";
-import { gmailCompose } from "../lib/email";
 
 export function ContactLinks() {
   const [status, setStatus] = useState("");
@@ -22,7 +21,7 @@ export function ContactLinks() {
   }
   return <div className="contact">
     <div className="email">
-      <a href={gmailCompose()} target="_blank" rel="noopener noreferrer" title={profile.gmailLink}><Icon name="mail" />{site.email}</a>
+      <a href={"mailto:" + site.email}><Icon name="mail" />{site.email}</a>
       <button className="icon-button" onClick={copy} title={profile.copy} aria-label={profile.copy}>
         <Icon name={status === profile.copied ? "check" : "copy"} />
       </button>

@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  body, .mobile-nav, .stack-intro, .tech-note, .field input, .field textarea {
+  body, .mobile-nav, .stack-intro, .tech-note {
     transition: background-color 180ms, color 180ms, border-color 180ms;
   }
   .about-stroke { animation: pen 260ms 60ms var(--ease-out) backwards; }
@@ -13,7 +13,7 @@
   @keyframes switch-theme { from { rotate: -35deg; scale: .85; } }
   .icon-button:active, .socials a:active { scale: .96; }
   .icon-button, .socials a { transition: scale 140ms var(--ease-out), color 160ms; }
-  .links svg, .send svg, .icon-button svg, .page footer svg, .actions a svg {
+  .links svg, .icon-button svg, .page footer svg, .actions a svg {
     transition: transform 180ms var(--ease-out);
   }
   .portrait {
@@ -23,26 +23,12 @@
   .portrait svg { transform-origin: right bottom; transition: transform 200ms var(--ease-out); }
   h1 svg { animation: pen 450ms 160ms var(--ease-out) backwards; }
 
-  .tech-keys button:active, .send:active { transform: translateY(2px) scale(.97); }
+  .tech-keys button:active { transform: translateY(2px) scale(.97); }
   .reach:focus-within .letter { transform: translateY(-12px) rotate(5deg); }
   .reach:focus-within .plane { transform: translate(5px,-5px) rotate(-8deg); }
-  .reach:is([data-phase="pending"],[data-phase="submitted"]) .letter {
-    transform: translateY(13px) rotate(0);
-  }
-  .reach[data-phase="submitted"] .plane {
-    animation: flight 650ms var(--ease);
-  }
-  .send:disabled svg { animation: pending 800ms ease-in-out alternate infinite; }
-  .reach:is([data-phase="submitted"],[data-phase="draft"]) .delivery { animation: select-tech 200ms var(--ease-out); }
-  @keyframes pending { to { transform: translate(3px,-3px); opacity: .6; } }
   @keyframes place-photo { from { transform: translateY(8px) rotate(-8deg) scale(.96); opacity: .5; } }
   @keyframes pen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes select-tech { from { transform: translateY(4px); opacity: .5; } }
-  @keyframes flight {
-    40% { transform: translate(40px,-34px); opacity: 0; }
-    41% { transform: translate(-45px,30px) rotate(12deg); opacity: 0; }
-    100% { opacity: 1; }
-  }
   @supports (animation-timeline: view()) {
     .campus .badge, .post { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @keyframes unfold { from { transform: translateY(12px) rotate(-5deg); } }
@@ -74,7 +60,7 @@
   .tech-keys button:hover { transform: translateY(-2px); border-color: var(--accent); }
   .tech-keys button:hover .mark { transform: translateY(-2px) rotate(-5deg) scale(1.08); }
   .tech-keys button:active { transform: translateY(2px) scale(.97); }
-  .links a:hover svg, .actions a:hover svg, .send:hover svg { transform: translate(2px,-2px); }
+  .links a:hover svg, .actions a:hover svg { transform: translate(2px,-2px); }
   .links button:hover svg { transform: translateX(3px); }
   .actions button:hover svg { transform: rotate(-18deg); }
   .page footer > a:last-child:hover svg { transform: translateY(-3px) rotate(-90deg); }
