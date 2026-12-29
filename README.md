@@ -1,6 +1,6 @@
 # Darshit N | Portfolio
 
-A React and TypeScript portfolio featuring LAN Chess, RecoverAI and Agent Workbench. Project descriptions and links live in `src/data/`. Screenshots, video and fonts live in `src/assets/`.
+My [portfolio](https://darshit-portfolio-one.vercel.app) features LAN Chess, Agent Workbench and Foundry. It includes an interactive chess clock, campus highlights and learning goals. I used AI assistance to develop the site and projects.
 
 ## Development
 
@@ -13,6 +13,6 @@ npm run dev
 
 ## Production
 
-Run `npm run build` to type-check the site and build it with Vite. Use `npm run preview` to inspect the result. Publish the contents of `dist/` at the site root.
+Run `npm run build` to type-check and build the site. Run `node --test scripts/test-portfolio.mjs` to check the build and contact handler without sending email. Use `npm run preview` to inspect the static build.
 
-After building, run `node scripts/package-preview.mjs` to generate an offline HTML preview. The Windows gallery checks in `scripts/test-gallery.mjs` require Microsoft Edge.
+Deploy the repository root on Vercel to include the contact API. Static previews use Gmail or the visitor’s email app. See [release notes](RELEASE.md) for environment settings. Never commit provider credentials.

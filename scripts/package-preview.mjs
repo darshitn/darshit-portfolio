@@ -10,8 +10,10 @@ function inlineFile(url) {
   return "data:" + mime[ext] + ";base64," + fs.readFileSync(file).toString("base64");
 }
 let html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+html = html.replace(/<link rel="preload"[^>]+>/g, "");
 html = html.replace(/<script\b[^>]*src="([^"]+\.js)"[^>]*><\/script>/g, (_, url) => {
   const script = fs.readFileSync(path.join(dist,url),"utf8")
+    .replaceAll("/favicon.svg", inlineFile("favicon.svg"))
 
     .replaceAll("/Darshit-N-Resume.pdf", "data:application/pdf;base64," + fs.readFileSync(path.join(dist,"Darshit-N-Resume.pdf")).toString("base64"))
     .replace(/\/assets\/[\w.-]+\.(png|jpg|jpeg|webp|svg|mp4)\b/g, inlineFile)
@@ -27,7 +29,7 @@ html = html.replace('href="/favicon.svg"', 'href="' + inlineFile("favicon.svg") 
 html = html.replace('data-motion-module="/assets/motion/motion.js"', () =>
   'data-motion-module="data:text/javascript;base64,' + fs.readFileSync(path.join(dist, "assets/motion/motion.js")).toString("base64") + '"'
 );
-const notices = ["@fontsource/ibm-plex-mono"].map(name =>
+const notices = ["@fontsource-variable/bricolage-grotesque", "@fontsource-variable/instrument-sans", "@fontsource/ibm-plex-mono"].map(name =>
   fs.readFileSync(path.resolve("node_modules", name, "LICENSE"), "utf8")
 );
 for(const face of ["familjen-grotesk","source-sans-3","host-grotesk"]) notices.push(fs.readFileSync("src/assets/"+face+"-LICENSE.txt","utf8"));
