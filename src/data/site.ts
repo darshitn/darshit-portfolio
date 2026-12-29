@@ -33,7 +33,7 @@ export const profile = {
   viewResume: "View résumé",
   emailLink: "Email",
   exploreWork: "Scroll to explore",
-  avatar: "My GitHub avatar, a raccoon in a hoodie with a laptop",
+  avatar: "A tuxedo cat in a blue hoodie and headphones peeking over a laptop with my DN initials",
   more: "More about me",
   learningTitle: "My current focus",
   learning: "I want to get comfortable writing small programs from scratch and explaining why they work.",
