@@ -43,37 +43,25 @@
   padding: 3.3rem 0;
   border-top: 1px solid var(--border);
 }
-.campus ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.8rem 1.25rem; }
-.campus-result {
-  color: var(--accent);
-  font: 680 clamp(2.5rem,6.2cqw,4rem)/1 var(--display);
-  letter-spacing: -.055em;
-  margin-bottom: .7rem;
-}
-.campus-result span { color: var(--muted); font-size: .42em; letter-spacing: -.02em; }
-.campus .campus-event {
-  grid-column: 1/-1;
-  display: flex;
+.campus li {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  align-items: baseline;
   gap: 1rem;
+}
+.campus li + li {
+  margin-top: 1.5rem;
   border-top: 1px solid var(--border);
   padding-top: 1.5rem;
 }
-.badge {
-  width: 2.85rem;
-  height: 2.85rem;
-  flex: none;
-  border-radius: 1rem;
-  display: grid;
-  place-items: center;
+.campus-result {
   color: var(--accent);
-  background: var(--selected);
+  font: 680 clamp(2rem, 5.1cqw, 3.25rem)/1 var(--display);
+  letter-spacing: -.055em;
+  white-space: nowrap;
 }
-.badge svg { width: 1.5rem; height: 1.5rem; }
-.badge.trophy { background: var(--award-surface); color: var(--award); }
-.badge.book { background: var(--chess); color: var(--course); }
-.campus h3 { font-size: 1.17rem; }
-.campus h3 a { display: inline-flex; align-items: center; gap: .4rem; }
-.campus h3 svg { color: var(--accent); }
+.campus-result span { color: var(--muted); font-size: .42em; letter-spacing: -.02em; }
+.campus h3 { font-size: 1.17rem; text-wrap: balance; }
 .campus p { margin-top: .35rem; }
 .stack-intro { position: sticky; top: 2.25rem; }
 .stack-intro > p { margin: .7rem 0 1.4rem; }
@@ -205,6 +193,7 @@
   .stack-panel, .campus, .reach { display: block; padding-block: 2rem; }
   .campus h2 { margin-bottom: 1.5rem; }
   .campus li { gap: .85rem; }
+  .campus-result { font-size: clamp(1.75rem, 8.5cqw, 2.75rem); }
   .campus p { font-size: .95rem; }
   .project-notes { padding-left: .8rem; font-size: .94rem; }
   .project-notes dt { display: block; margin-bottom: .2rem; }
@@ -229,7 +218,7 @@
   .page footer .identity { width: 100%; }
 }
 @container (width < 21rem) {
-  .campus ul { gap: 1.2rem .55rem; }
+  .campus li { grid-template-columns: 1fr; gap: .55rem; }
   .campus h3 { font-size: 1rem; }
   .campus-result { font-size: 2.1rem; }
   .tech-note span { float: none; display: block; margin-bottom: .45rem; }

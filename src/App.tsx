@@ -83,12 +83,10 @@ function Campus() {
   return <section className="campus" id="campus" aria-labelledby="campus-title">
     <h2 id="campus-title">{profile.highlights}</h2>
     <ul>{highlights.map(item =>
-      <li key={item.title} className={"result" in item ? undefined : "campus-event"}>
-        {"result" in item ? <div className="campus-result">{item.result} <span>{item.unit}</span></div>
-          : <span className={"badge " + item.icon}><Icon name={item.icon} /></span>}
+      <li key={item.title}>
+        <div className="campus-result">{item.result} <span>{item.unit}</span></div>
         <div>
-          <h3>{"url" in item ? <a href={item.url} target="_blank" rel="noopener">
-            {item.title}<Icon name="external" /></a> : item.title}</h3>
+          <h3>{item.title}</h3>
           <p>{item.detail}</p>
         </div>
       </li>

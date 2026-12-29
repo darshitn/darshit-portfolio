@@ -30,7 +30,7 @@
   @keyframes pen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes select-tech { from { transform: translateY(4px); opacity: .5; } }
   @supports (animation-timeline: view()) {
-    .campus .badge, .post { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .post { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @keyframes unfold { from { transform: translateY(12px) rotate(-5deg); } }
   }
 }
