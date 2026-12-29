@@ -24,15 +24,23 @@
   h1 svg { animation: pen 450ms 160ms var(--ease-out) backwards; }
 
   .tech-keys button:active { transform: translateY(2px) scale(.97); }
-  .reach:focus-within .letter { transform: translateY(-12px) rotate(5deg); }
-  .reach:focus-within .plane { transform: translate(5px,-5px) rotate(-8deg); }
+  .reach:has(.contact :focus-visible) .letter, .post:focus-visible .letter { transform: translateY(-10px) rotate(3deg); }
+  .reach:has(.contact :focus-visible) .plane, .post:focus-visible .plane { transform: translate(5px,-5px) rotate(-8deg); }
+  .contact a, .page footer > a, .post { transition: scale 140ms var(--ease-out); }
+  .contact a:active, .page footer > a:active, .post:active { scale: .96; }
+  .contact a svg { transition: transform 180ms var(--ease-out); }
+  .contact .icon-button { transition: scale 140ms var(--ease-out), background-color 180ms, color 180ms; }
+  .contact [data-copied=true] svg { animation: copied 240ms var(--ease-out); }
+  .feedback:not(:empty) { animation: select-tech 180ms var(--ease-out); }
+  @keyframes copied { from { scale: .6; rotate: -15deg; } 65% { scale: 1.16; } }
+  .reach a, .page footer > a {
+    background: linear-gradient(currentColor,currentColor) no-repeat left calc(50% + .88em) / 0 1px;
+    transition: background-size 200ms var(--ease-out), scale 140ms var(--ease-out);
+  }
+  .reach a:focus-visible, .page footer > a:focus-visible { background-size: 100% 1px; }
   @keyframes place-photo { from { transform: translateY(8px) rotate(-8deg) scale(.96); opacity: .5; } }
   @keyframes pen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes select-tech { from { transform: translateY(4px); opacity: .5; } }
-  @supports (animation-timeline: view()) {
-    .post { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    @keyframes unfold { from { transform: translateY(12px) rotate(-5deg); } }
-  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-tools a .mark { transition: transform 180ms var(--ease-out); }
@@ -63,5 +71,10 @@
   .links a:hover svg, .actions a:hover svg { transform: translate(2px,-2px); }
   .links button:hover svg { transform: translateX(3px); }
   .actions button:hover svg { transform: rotate(-18deg); }
-  .page footer > a:last-child:hover svg { transform: translateY(-3px) rotate(-90deg); }
+  .post:hover .letter, .reach:has(.contact:hover) .letter { transform: translateY(-12px) rotate(4deg); }
+  .post:hover .plane, .reach:has(.contact:hover) .plane { transform: translate(5px,-5px) rotate(-8deg); }
+  .reach .contact a:hover, .page footer > a:hover { background-size: 100% 1px; text-decoration: none; }
+  .email a:hover svg { transform: rotate(-10deg) translateY(-2px); }
+  .contact > a:hover svg, .page footer > a[target]:hover svg { transform: translate(3px,-3px); }
+  .page footer > a:last-child:hover svg { transform: translateY(-4px) rotate(-90deg); }
 }

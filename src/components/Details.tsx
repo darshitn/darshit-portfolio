@@ -22,8 +22,8 @@ export function ContactLinks() {
   return <div className="contact">
     <div className="email">
       <a href={"mailto:" + site.email}><Icon name="mail" />{site.email}</a>
-      <button className="icon-button" onClick={copy} title={profile.copy} aria-label={profile.copy}>
-        <Icon name={status === profile.copied ? "check" : "copy"} />
+      <button className="icon-button" data-copied={status === profile.copied} onClick={copy} title={profile.copy} aria-label={profile.copy}>
+        <Icon key={status} name={status === profile.copied ? "check" : "copy"} />
       </button>
     </div>
     <a href={site.linkedin.url} target="_blank" rel="noopener">{site.linkedin.label}<Icon name="external" /></a>

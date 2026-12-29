@@ -80,6 +80,7 @@ export const highlights = [
 ] as const;
 
 export const messageCopy = {
+  replay: "Replay the paper plane animation",
   heading: "Let’s talk.",
   blurb: "I’m looking for a software engineering internship. If you have a project in mind or a question about my work, I’d love to hear from you.",
 } as const;
