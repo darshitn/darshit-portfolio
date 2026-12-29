@@ -7,6 +7,8 @@ import benchSmall from "../assets/bench-640.webp";
 import benchLarge from "../assets/bench-1152.webp";
 import deskSmall from "../assets/desk-640.webp";
 import deskLarge from "../assets/desk-1152.webp";
+import chessPhone from "../assets/projects/sea-guest.jpg";
+import foundryPhone from "../assets/projects/desk-mobile.jpg";
 
 export const selectedWork = [
   {
@@ -14,6 +16,7 @@ export const selectedWork = [
     name: "LAN Chess",
     tools: ["typescript", "react", "nodejs"],
     image: chess,
+    phone: { image: chessPhone, width: 624, height: 1338, alt: "LAN Chess on the guest’s phone, playing Black with the board flipped." },
     preview: [chessSmall, chessLarge],
     dimensions: [1550, 1010],
     alt: "LAN Chess mid-game, with the board, move history and room chat side by side.",
@@ -29,6 +32,7 @@ export const selectedWork = [
     name: "Agent Workbench",
     tools: ["electron", "typescript", "nodejs"],
     image: workbench,
+    phone: null,
     preview: [benchSmall, benchLarge],
     dimensions: [1440, 962],
     alt: "Agent Workbench with two example repositories, two profiles and a terminal running in Atlas.",
@@ -44,6 +48,7 @@ export const selectedWork = [
     name: "Foundry",
     tools: ["javascript", "nodejs", "postgres"],
     image: foundry,
+    phone: { image: foundryPhone, width: 585, height: 1230, alt: "Foundry on mobile with two backpacks to compare and a list of practice cases." },
     preview: [deskSmall, deskLarge],
     dimensions: [1440, 844],
     alt: "Foundry’s campus recovery desk showing two similar backpacks and a set of practice cases.",

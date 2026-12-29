@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import portrait from "./assets/darshit.jpg";
+import githubMark from "./assets/tech/github.svg";
 import { highlights, profile, site } from "./data/site";
 import type { TechId } from "./data/stack";
 import { selectedWork, type SelectedProject } from "./data/projects";
@@ -135,14 +136,20 @@ function Project({ item, open, select }: {
   select: (id: TechId) => void;
 }) {
   return <article id={item.id + "-case-study"} tabIndex={-1} aria-labelledby={item.id}>
-    <button className={"shot " + item.id} aria-haspopup="dialog"
-      aria-label={profile.expand + " · " + item.name} onClick={() => open(item)}>
-      <img src={item.preview[0]} srcSet={item.preview[0] + " 640w, " + item.preview[1] + " 1152w"}
-        sizes="(max-width: 736px) min(81vw, 515px), min(53vw, 590px)"
-        alt={item.alt} width={item.dimensions[0]} height={item.dimensions[1]}
-        loading="lazy" decoding="async" />
-      <span className="expand"><Icon name="expand" /></span>
-    </button>
+    <div className={"showcase" + (item.phone ? " paired" : "")}>
+      <button className={"shot " + item.id} aria-haspopup="dialog"
+        aria-label={[profile.expand, item.name, profile.desktop].join(" · ")} onClick={() => open({ project: item, mobile: false })}>
+        <img src={item.preview[0]} srcSet={item.preview[0] + " 640w, " + item.preview[1] + " 1152w"}
+          sizes="(max-width: 736px) min(81vw, 515px), min(53vw, 590px)"
+          alt={item.alt} width={item.dimensions[0]} height={item.dimensions[1]}
+          loading="lazy" decoding="async" />
+        <span className="expand"><Icon name="expand" /></span>
+      </button>
+      {item.phone && <button className="phone-shot" aria-haspopup="dialog"
+        aria-label={[profile.expand, item.name, profile.mobile].join(" · ")} onClick={() => open({ project: item, mobile: true })}>
+        <img src={item.phone.image} alt={item.phone.alt} width={item.phone.width} height={item.phone.height} loading="lazy" decoding="async" />
+      </button>}
+    </div>
     <div className="project-heading">
       <h3 id={item.id}>{item.name}</h3>
       <div className="project-tools">{item.tools.map(tool =>
@@ -154,12 +161,16 @@ function Project({ item, open, select }: {
       <div><dt>{profile.role}</dt><dd>{item.role}</dd></div>
       <div><dt>{profile.lesson}</dt><dd>{item.lesson}</dd></div>
     </dl>
-    <div className="links">
+    <div className="project-actions">
       {item.id === "lan-chess" && <button onClick={() => open("clock")} aria-haspopup="dialog">
-        {profile.tryClock}<Icon name="arrow" />
+        <Icon name="clock" />{profile.tryClock}
       </button>}
-      <a href={item.repo} target="_blank" rel="noopener">{profile.code}<Icon name="external" /></a>
-      <a href={item.url} target="_blank" rel="noopener">{item.evidence}<Icon name="external" /></a>
+      {item.id === "foundry" && <a href={item.url} target="_blank" rel="noopener">
+        <Icon name="play" />{item.evidence}<Icon name="external" /></a>}
+      <a href={item.repo} target="_blank" rel="noopener" aria-label={item.name + " · " + profile.code}>
+        <img className="mark mark-github" src={githubMark} alt="" width="18" height="18" />{profile.code}<Icon name="external" /></a>
+      {item.id !== "foundry" && <a href={item.url} target="_blank" rel="noopener">
+        <Icon name="test" />{item.evidence}<Icon name="external" /></a>}
     </div>
   </article>;
 }

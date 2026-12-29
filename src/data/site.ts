@@ -44,6 +44,8 @@ export const profile = {
   clockHint: "Press a dial, simulate a Wi-Fi drop and reconnect. Watch the time on the active clock.",
   experiment: "Clock simulation",
   expand: "Enlarge screenshot",
+  desktop: "Desktop",
+  mobile: "Mobile",
   full: "Open original",
   top: "Back to top",
   status: "Open to software engineering internships",

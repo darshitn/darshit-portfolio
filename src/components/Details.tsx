@@ -31,10 +31,11 @@ export function ContactLinks() {
   </div>;
 }
 
-export type Overlay = SelectedProject | "about" | "clock";
+export type Overlay = {project: SelectedProject; mobile: boolean} | "about" | "clock";
 
 export function Details({ overlay, dismiss }: { overlay: Overlay; dismiss: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [mobile, setMobile] = useState(typeof overlay === "object" && overlay.mobile);
   async function close(detail: number) {
     const dialog = ref.current!;
     if (!detail || !dialog.getAnimations) return dismiss();
@@ -50,7 +51,9 @@ export function Details({ overlay, dismiss }: { overlay: Overlay; dismiss: () =>
     return () => dialog.close();
   }, []);
 
-  const title = overlay === "about" ? profile.about : overlay === "clock" ? profile.experiment : overlay.name;
+  const title = overlay === "about" ? profile.about : overlay === "clock" ? profile.experiment : overlay.project.name;
+  const project = typeof overlay === "object" ? overlay.project : null;
+  const preview = mobile && project?.phone ? project.phone : project;
   return <dialog ref={ref} aria-labelledby="detail-title" className={typeof overlay === "object" ? "lightbox" : ""}
     onCancel={event => { event.preventDefault(); dismiss(); }}
     onClick={event => { if (event.target === event.currentTarget) void close(event.detail); }}>
@@ -71,8 +74,16 @@ export function Details({ overlay, dismiss }: { overlay: Overlay; dismiss: () =>
         <p>{profile.clockHint}</p>
         <MatchClock />
       </> : <>
-        <img src={overlay.image} alt={overlay.alt} />
-        <a href={overlay.image} target="_blank" rel="noopener">{profile.full}<Icon name="external" /></a>
+        {preview && <div className="preview-image">
+          <img key={preview.image} src={preview.image} alt={preview.alt} />
+          <div className="preview-controls">
+            {project?.phone && <div className="device-picker">
+              <button aria-pressed={!mobile} onClick={() => setMobile(false)}><Icon name="desktop"/>{profile.desktop}</button>
+              <button aria-pressed={mobile} onClick={() => setMobile(true)}><Icon name="mobile"/>{profile.mobile}</button>
+            </div>}
+            <a href={preview.image} target="_blank" rel="noopener">{profile.full}<Icon name="external" /></a>
+          </div>
+        </div>}
       </>}
     </section>
   </dialog>;

@@ -218,9 +218,6 @@
   .tech-note .mark, .tech-note svg { width: 1.5rem; height: 1.5rem; }
   .tech-note p { font-size: .95rem; margin: .4rem 0; }
   .stack-panel .tech-keys button { font-size: .84rem; scroll-margin-top: 22rem; }
-  .gallery .links { row-gap: .35rem; }
-  .gallery .links button { width: 100%; }
-  .gallery .links a { min-height: 40px; }
   .reach .contact { display: flex; margin-bottom: 1.8rem; }
   .page footer { gap: .75rem; font-size: .88rem; }
   .page .actions { gap: .75rem; }
